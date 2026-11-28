@@ -642,7 +642,7 @@
       </div>
 
       <div class="flex items-center justify-between pt-3 border-t border-stone-200 text-xs">
-        <span class="text-stone-500">PIN Default: <strong class="text-[#1E1E1E]">***</strong></span>
+        <span class="text-stone-500">PIN Default: <strong class="text-[#1E1E1E]">****</strong></span>
         <button onclick="closePinModal()" class="text-stone-600 hover:text-[#1E1E1E] font-semibold px-3 py-1.5 rounded-full hover:bg-stone-200/60 transition">Batal</button>
       </div>
     </div>
@@ -825,9 +825,19 @@
     // ==========================================
     // 1. INISIALISASI STATE & KONFIGURASI GLOBAL
     // ==========================================
+    const userOwnFirebaseConfig = {
+      apiKey: "AIzaSyBqM4zKUHqaDgQ5GIDypIHpN7Rn-FnD8sQ",
+      authDomain: "our-testi.firebaseapp.com",
+      projectId: "our-testi",
+      storageBucket: "our-testi.firebasestorage.app",
+      messagingSenderId: "947272535886",
+      appId: "1:947272535886:web:08df2f2afae4d90c2a181f",
+      measurementId: "G-BGGC2DWHG4"
+    };
+
     const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
       ? (typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config)
-      : null;
+      : userOwnFirebaseConfig;
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'our-testi-vault';
 
     let auth = null;
@@ -973,14 +983,20 @@
     let appSettings = {
       adminPin: '090925',
       watermarkText: 'REZTROID TESTI • VERIFIED PROOF',
-      cloudinaryCloudName: '',
-      cloudinaryPreset: ''
+      cloudinaryCloudName: 'otzg4e2g',
+      cloudinaryPreset: 'our_testi_unsigned'
     };
 
     try {
       const savedSettings = localStorage.getItem(LOCAL_SETTINGS_KEY);
       if (savedSettings) {
-        appSettings = { ...appSettings, ...JSON.parse(savedSettings) };
+        const parsedSettings = JSON.parse(savedSettings);
+        appSettings = {
+          ...appSettings,
+          ...parsedSettings,
+          cloudinaryCloudName: parsedSettings.cloudinaryCloudName || 'otzg4e2g',
+          cloudinaryPreset: parsedSettings.cloudinaryPreset || 'our_testi_unsigned'
+        };
       }
     } catch (e) {}
 

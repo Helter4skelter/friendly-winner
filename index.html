@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>REZTROID TESTI — Creative Proof Scrapbook</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Latar Belakang Kertas Kotak-Kotak (Graph Paper) ala Creative Scrapbook */
+    :root {
+      --paper-bg: #FBF9F4;
+      --grid-line: rgba(45, 42, 38, 0.065);
+      --ink-dark: #1E1E1E;
+      --ink-muted: #66635E;
+    }
+
+    body.theme-sky {
+      --paper-bg: #F2F7FC;
+      --grid-line: rgba(37, 99, 235, 0.07);
+    }
+
+    body.theme-blush {
+      --paper-bg: #FDF5F7;
+      --grid-line: rgba(225, 29, 72, 0.065);
+    }
+
+    body {
+      background-color: var(--paper-bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 64px 64px;
+      color: var(--ink-dark);
+      transition: background-color 0.35s ease;
+    }
+
+    /* Kartu Browser Window Scrapbook dengan Penjepit Kertas */
+    .scrapbook-card {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(30, 30, 30, 0.12);
+      box-shadow: 0 10px 26px -8px rgba(30, 30, 30, 0.10), 0 2px 6px rgba(30, 30, 30, 0.04);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .scrapbook-card:nth-child(odd) {
+      transform: rotate(-1deg);
+    }
+    .scrapbook-card:nth-child(even) {
+      transform: rotate(1.1deg);
+    }
+    .scrapbook-card:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.015) !important;
+      box-shadow: 0 20px 36px -10px rgba(30, 30, 30, 0.16);
+      z-index: 15;
+    }
+
+    /* Floating macOS Glass Dock */
+    .glass-dock {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 14px 36px -6px rgba(25, 25, 35, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .dock-item {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .dock-item:hover {
+      transform: translateY(-6px) scale(1.1);
+    }
+
+    /* Pill Kategori Pastel */
+    .pastel-strip {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .pastel-strip:hover {
+      transform: translateX(4px);
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Proteksi Seleksi Teks, Drag, dan Print */
+    * {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    input, textarea, select {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+    img, canvas {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: auto;
+    }
+
+    @media print {
+      body * { display: none !important; }
+      body::after {
+        content: "KONTEN DILINDUNGI HAK CIPTA — REZTROID TESTI";
+        display: block;
+        text-align: center;
+        padding: 100px 20px;
+        font-size: 24px;
+        font-weight: bold;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(30, 30, 30, 0.18); border-radius: 9999px; }
+
+    /* Proteksi Blur saat fokus hilang */
+    .protected-content { transition: filter 0.15s ease, opacity 0.15s ease; }
+    .privacy-active .protected-content {
+      filter: blur(28px) brightness(0.4);
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    /* Animasi Maskot Mochi & Stiker Mengambang */
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-9px) rotate(3deg); }
+    }
+    .pixel-mascot-float { animation: floatBounce 2.3s ease-in-out infinite; }
+
+    @keyframes kawaiiBlink {
+      0%, 44%, 48%, 100% { transform: scaleY(1); }
+      46% { transform: scaleY(0.1); }
+    }
+    .kawaii-eyes {
+      transform-origin: center 54px;
+      animation: kawaiiBlink 3.4s infinite;
+    }
+    @keyframes earWiggleLeft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-7deg); }
+    }
+    @keyframes earWiggleRight {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(7deg); }
+    }
+    .ear-left { transform-origin: 28px 34px; animation: earWiggleLeft 1.6s ease-in-out infinite; }
+    .ear-right { transform-origin: 72px 34px; animation: earWiggleRight 1.6s ease-in-out infinite; }
+
+    @keyframes gentleWobble {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+    .sticker-wobble { animation: gentleWobble 4s ease-in-out infinite; }
+
+    /* Partikel Reaksi */
+    @keyframes popFloat {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      60% { opacity: 1; transform: translateY(-55px) scale(1.25); }
+      100% { opacity: 0; transform: translateY(-90px) scale(1); }
+    }
+    .reaction-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 120;
+      font-size: 1.5rem;
+      animation: popFloat 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Kursor Kustom Kucing Oren Putih */
+    body.has-cat-cursor,
+    body.has-cat-cursor button,
+    body.has-cat-cursor a,
+    body.has-cat-cursor input,
+    body.has-cat-cursor select,
+    body.has-cat-cursor textarea,
+    body.has-cat-cursor [onclick] {
+      cursor: none !important;
+    }
+    #catCursorFollower {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 99999;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.15s ease;
+      filter: drop-shadow(0 4px 8px rgba(30, 30, 30, 0.2));
+    }
+    #catCursorFollower.cat-visible {
+      opacity: 1;
+    }
+    #catCursorFollower.cat-hover svg {
+      transform: scale(1.24) rotate(-8deg);
+    }
+    #catCursorFollower.cat-click svg {
+      transform: scale(0.86) rotate(6deg);
+    }
+    #catCursorFollower svg {
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden pb-28">
+
+  <!-- KURSOR KUSTOM KUCING OREN PUTIH -->
+  <div id="catCursorFollower" aria-hidden="true">
+    <svg width="38" height="38" viewBox="0 0 100 100" fill="none">
+      <!-- Telinga Kiri (Oren) -->
+      <path d="M22 44 L16 14 L44 28 Z" fill="#FB923C" stroke="#1E1E1E" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M24 38 L21 22 L37 30 Z" fill="#FDBA74"/>
+      <!-- Telinga Kanan (Oren) -->
+      <path d="M78 44 L84 14 L56 28 Z" fill="#FB923C" stroke="#1E1E1E" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M76 38 L79 22 L63 30 Z" fill="#FDBA74"/>
+      <!-- Kepala Dasar Putih -->
+      <ellipse cx="50" cy="57" rx="35" ry="30" fill="#FFFFFF" stroke="#1E1E1E" stroke-width="5"/>
+      <!-- Bercak Oren Khas Kucing Oren Putih di Atas Kepala -->
+      <path d="M26 36 C36 27, 52 27, 60 35 C54 44, 42 45, 34 40 Z" fill="#FB923C"/>
+      <path d="M62 34 C71 36, 78 43, 81 51 C72 52, 65 47, 62 34 Z" fill="#F97316"/>
+      <!-- Pipi Merona -->
+      <ellipse cx="29" cy="62" rx="6" ry="3.5" fill="#FBCFE8"/>
+      <ellipse cx="71" cy="62" rx="6" ry="3.5" fill="#FBCFE8"/>
+      <!-- Mata Bulat Lucu -->
+      <circle cx="37" cy="54" r="4.8" fill="#1E1E1E"/>
+      <circle cx="38.5" cy="52.3" r="1.7" fill="#FFFFFF"/>
+      <circle cx="63" cy="54" r="4.8" fill="#1E1E1E"/>
+      <circle cx="64.5" cy="52.3" r="1.7" fill="#FFFFFF"/>
+      <!-- Hidung & Mulut Kucing (:3) -->
+      <path d="M47.5 59.5 L52.5 59.5 L50 62.5 Z" fill="#FB7185"/>
+      <path d="M43 64 Q46.5 68.5 50 64 Q53.5 68.5 57 64" stroke="#1E1E1E" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <!-- Kumis Halus -->
+      <path d="M14 55 L24 57 M14 63 L24 62" stroke="#1E1E1E" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M86 55 L76 57 M86 63 L76 62" stroke="#1E1E1E" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- SPLASH SCREEN KUCING MOCHI PASTEL DI ATAS KERTAS KOTAK-KOTAK -->
+  <div id="sparkSplashScreen" class="fixed inset-0 z-[110] bg-[#FBF9F4] flex flex-col items-center justify-center p-6 transition-all duration-500" style="background-image: linear-gradient(to right, rgba(30,30,30,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(30,30,30,0.06) 1px, transparent 1px); background-size: 64px 64px;">
+    <div class="relative mb-6">
+      <!-- Pushpin merah lucu -->
+      <span class="absolute -top-3 right-1 z-10 w-5 h-5 rounded-full bg-rose-500 border-2 border-white shadow-md"></span>
+      <div class="pixel-mascot-float w-24 h-24 rounded-[28px] bg-white border-2 border-stone-200 shadow-[0_14px_30px_rgba(30,30,30,0.08)] flex items-center justify-center">
+        <svg width="68" height="68" viewBox="0 0 100 100" fill="none">
+          <g class="ear-left">
+            <path d="M22 44 L18 18 L42 30 Z" fill="#FDE8EF" stroke="#1E1E1E" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M25 39 L23 24 L37 31 Z" fill="#F9A8D4"/>
+          </g>
+          <g class="ear-right">
+            <path d="M78 44 L82 18 L58 30 Z" fill="#FDE8EF" stroke="#1E1E1E" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M75 39 L77 24 L63 31 Z" fill="#F9A8D4"/>
+          </g>
+          <ellipse cx="50" cy="56" rx="34" ry="29" fill="#FFFFFF" stroke="#1E1E1E" stroke-width="4"/>
+          <ellipse cx="30" cy="60" rx="5.5" ry="3.2" fill="#FBCFE8"/>
+          <ellipse cx="70" cy="60" rx="5.5" ry="3.2" fill="#FBCFE8"/>
+          <g class="kawaii-eyes">
+            <circle cx="37" cy="53" r="4.2" fill="#1E1E1E"/>
+            <circle cx="38.4" cy="51.5" r="1.4" fill="#FFFFFF"/>
+            <circle cx="63" cy="53" r="4.2" fill="#1E1E1E"/>
+            <circle cx="64.4" cy="51.5" r="1.4" fill="#FFFFFF"/>
+          </g>
+          <path d="M48 58 L52 58 L50 60.5 Z" fill="#F472B6"/>
+          <path d="M44 62 Q47 66 50 62 Q53 66 56 62" stroke="#1E1E1E" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2.5 mb-2.5">
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[#1E1E1E] tracking-tight">Reztroid</h1>
+      <span class="px-3.5 py-1 rounded-2xl bg-[#D9F99D] text-[#1E1E1E] border border-lime-400/60 font-display font-extrabold text-base sm:text-lg tracking-wide -rotate-2 shadow-2xs">
+        TESTI
+      </span>
+    </div>
+
+    <p id="splashStatusText" class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-stone-500 mb-5 text-center">
+      MENYIAPKAN SCRAPBOOK TESTIMONI...
+    </p>
+
+    <div class="w-full max-w-xs sm:max-w-sm h-4 rounded-full bg-white border border-stone-300 p-0.5 shadow-2xs overflow-hidden mb-3">
+      <div id="splashProgressBar" class="h-full rounded-full bg-gradient-to-r from-sky-300 via-pink-300 to-lime-300 transition-all duration-150 ease-out" style="width: 12%"></div>
+    </div>
+
+    <div id="splashPercentText" class="font-display text-2xl sm:text-3xl font-extrabold text-[#1E1E1E] tracking-wide">
+      12%
+    </div>
+  </div>
+
+  <!-- LAYAR TIRAI ANTI-SCREENSHOT -->
+  <div id="privacyShield" class="fixed inset-0 z-[100] hidden flex-col items-center justify-center bg-[#FBF9F4]/95 backdrop-blur-2xl text-center p-6">
+    <div class="w-16 h-16 rounded-2xl bg-rose-100 border border-rose-200 flex items-center justify-center mb-4 text-rose-500 animate-pulse">
+      <i class="fa-solid fa-shield-halved text-3xl"></i>
+    </div>
+    <h2 class="text-xl font-extrabold text-[#1E1E1E] tracking-wide mb-2">Mode Privasi Aktif</h2>
+    <p class="text-sm text-stone-600 max-w-md leading-relaxed">
+      Galeri otomatis dikaburkan karena jendela kehilangan fokus atau terdeteksi upaya tangkapan layar. Klik kembali ke halaman ini untuk melanjutkan.
+    </p>
+    <button onclick="disablePrivacyShield()" class="mt-6 px-6 py-2.5 rounded-full bg-[#1E1E1E] hover:bg-stone-800 text-white text-sm font-semibold transition shadow-md">
+      Lanjutkan Melihat Galeri
+    </button>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="fixed top-5 right-5 z-[90] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- KONTEN UTAMA SCRAPBOOK -->
+  <div id="appRoot" class="min-h-screen relative protected-content">
+
+    <!-- DEKORASI STIKER MENGAMBANG ALA CREATIIE -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+      <!-- Stiker Lingkaran Pink Bergaris (Kiri Atas) -->
+      <svg class="hidden sm:block absolute top-24 left-8 w-10 h-10 sticker-wobble" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="16" fill="#F9A8D4" stroke="#1E1E1E" stroke-width="2"/>
+        <path d="M8 14 L26 6 M6 22 L32 10 M10 29 L34 18 M17 34 L33 27" stroke="#1E1E1E" stroke-width="1.5"/>
+      </svg>
+
+      <!-- Stiker Coretan Biru & Kuning -->
+      <svg class="hidden md:block absolute top-20 left-1/4 w-24 h-8 opacity-85" viewBox="0 0 100 30" fill="none">
+        <path d="M4 18 Q12 6 18 18 T32 18 T46 18 T60 18 T74 18 T88 18" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <svg class="hidden md:block absolute bottom-32 left-10 w-24 h-8 opacity-85" viewBox="0 0 100 30" fill="none">
+        <path d="M4 18 Q12 6 18 18 T32 18 T46 18 T60 18 T74 18 T88 18" stroke="#FACC15" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Stiker Semangka / Mangkok Lime (Kiri Tengah) -->
+      <svg class="hidden lg:block absolute top-1/2 -translate-y-1/2 left-6 w-24 h-24 opacity-90" viewBox="0 0 100 100" fill="none">
+        <path d="M12 42 A34 34 0 0 0 76 30 Z" stroke="#BEF264" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M22 64 A34 34 0 0 0 86 52 Z" stroke="#BEF264" stroke-width="4.5" stroke-linejoin="round"/>
+      </svg>
+
+      <!-- Stiker Mata Kartun Interaktif (Googly Eyes yang mengikuti kursor!) -->
+      <div id="googlyEyesWidget" class="hidden sm:flex items-center gap-1.5 fixed top-24 right-8 z-10 pointer-events-none">
+        <div class="w-8 h-10 rounded-full bg-white border-2 border-[#1E1E1E] shadow-xs flex items-center justify-center relative overflow-hidden">
+          <div class="googly-pupil w-3.5 h-4 rounded-full bg-[#1E1E1E] transition-transform duration-75"></div>
+        </div>
+        <div class="w-8 h-10 rounded-full bg-white border-2 border-[#1E1E1E] shadow-xs flex items-center justify-center relative overflow-hidden">
+          <div class="googly-pupil w-3.5 h-4 rounded-full bg-[#1E1E1E] transition-transform duration-75"></div>
+        </div>
+      </div>
+
+      <!-- Stiker Awan Biru (Kanan Atas) -->
+      <svg class="hidden md:block absolute top-16 right-28 w-16 h-12 opacity-80" viewBox="0 0 80 50" fill="none">
+        <path d="M12 16 Q18 26 24 16 M34 14 Q40 24 46 14 M56 16 Q62 26 68 16 M20 30 Q26 40 32 30 M44 30 Q50 40 56 30" stroke="#93C5FD" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- TOP BAR MINIMALIS ALA STUDIO CREATIVE -->
+    <header class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-2 flex items-center justify-between gap-3">
+      <!-- Brand Logo (Ketuk 5x untuk buka Admin PIN) -->
+      <div onclick="handleSecretBrandTap()" class="inline-flex items-center gap-2.5 bg-white/90 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-stone-200/80 shadow-xs cursor-default" title="Reztroid Verified Proof">
+        <span class="w-7 h-7 rounded-xl bg-[#D9F99D] border border-lime-400/60 flex items-center justify-center text-[#1E1E1E] text-xs font-bold">
+          <i class="fa-solid fa-paperclip"></i>
+        </span>
+        <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-[#1E1E1E]">Reztroid</span>
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">PROOF VAULT</span>
+      </div>
+
+      <!-- Status & Pengalih Warna Kertas -->
+      <div class="flex items-center gap-2">
+        <button onclick="cycleVisualTheme()" class="px-3.5 py-2 rounded-full bg-white/90 hover:bg-white border border-stone-200/80 shadow-xs text-xs font-semibold text-[#1E1E1E] flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-palette text-pink-500"></i>
+          <span id="currentThemeLabel" class="hidden sm:inline">Kertas: Cream</span>
+        </button>
+
+        <div class="px-3 py-2 rounded-full bg-white/90 border border-stone-200/80 shadow-xs text-[11px] font-semibold text-stone-700 flex items-center gap-1.5" title="Proteksi Anti-Save & Anti-Inspect Aktif">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="syncStatusText" class="hidden sm:inline">Cloud Sync</span>
+          <span id="sessionBadge" class="font-mono text-[10px] text-stone-500">SID</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION ALA CREATIIE -->
+    <section class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-8 text-center">
+      <!-- Tag Miring dengan Penjepit Kertas Biru -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl bg-[#E0F2FE] border border-sky-200 shadow-xs -rotate-3 mb-4 relative">
+        <span class="w-6 h-6 rounded-full bg-sky-500 text-white flex items-center justify-center text-[11px]">
+          <i class="fa-solid fa-shield-halved"></i>
+        </span>
+        <span class="text-xs font-bold text-sky-950 tracking-wide">Verified Proof</span>
+        <!-- Penjepit Kertas Biru -->
+        <i class="fa-solid fa-paperclip text-blue-600 text-sm -rotate-45 ml-0.5"></i>
+      </div>
+
+      <!-- Judul Besar Bold -->
+      <h1 class="font-display font-extrabold text-3xl sm:text-5xl md:text-[54px] text-[#1E1E1E] tracking-tight leading-[1.06] uppercase mb-3">
+        PROOF THAT SPEAKS<br class="hidden sm:inline" /> FOR ITSELF
+      </h1>
+
+      <p class="text-sm sm:text-base text-stone-600 max-w-xl mx-auto leading-relaxed mb-6">
+        Arsip bukti transaksi & kepuasan pelanggan asli — tersimpan rapi, dilindungi watermark sesi unik & anti-save.
+      </p>
+
+      <!-- Search Bar Kapsul Putih dengan Pushpin Merah -->
+      <div class="relative max-w-md mx-auto">
+        <!-- Pushpin Merah di Pojok Kanan Atas -->
+        <span class="absolute -top-2.5 right-4 z-20 w-5 h-5 rounded-full bg-rose-500 border-2 border-white shadow-md pointer-events-none"></span>
+        <div class="relative flex items-center bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_25px_-6px_rgba(30,30,30,0.1)] px-4 py-3">
+          <i class="fa-solid fa-magnifying-glass text-stone-400 text-sm mr-3"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari nama pembeli, produk, atau tanggal..."
+            class="w-full bg-transparent text-sm text-[#1E1E1E] placeholder-stone-400 focus:outline-none"
+          />
+          <button id="clearSearchBtn" class="hidden text-stone-400 hover:text-stone-700 text-xs ml-2">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Strip Kategori Pastel Bertumpuk (Persis Gaya Screenshot ke-3) -->
+      <div class="max-w-2xl mx-auto mt-7 space-y-2 text-left">
+        <button data-filter="ALL" class="nav-filter-btn pastel-strip w-full flex items-center justify-between px-5 py-3 rounded-2xl bg-[#FCE7EA] border border-rose-200/70 text-[#1E1E1E] font-bold text-sm shadow-2xs">
+          <span>Semua Testimoni Terverifikasi</span>
+          <span class="flex items-center gap-2">
+            <span id="count-ALL" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/80 text-rose-600">0</span>
+            <span class="w-7 h-7 rounded-full bg-rose-400 text-white flex items-center justify-center text-xs"><i class="fa-regular fa-images"></i></span>
+          </span>
+        </button>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button data-filter="Order Sukses" class="nav-filter-btn pastel-strip flex items-center justify-between px-4 py-2.5 rounded-2xl bg-[#E0EEFC] border border-sky-200/70 text-[#1E1E1E] font-bold text-xs shadow-2xs">
+            <span>Order Sukses</span>
+            <span class="flex items-center gap-1.5">
+              <span id="count-Order Sukses" class="text-[11px] font-extrabold text-sky-700">0</span>
+              <span class="w-6 h-6 rounded-full bg-sky-500 text-white flex items-center justify-center text-[10px]"><i class="fa-solid fa-bag-shopping"></i></span>
+            </span>
+          </button>
+
+          <button data-filter="Repeat Order" class="nav-filter-btn pastel-strip flex items-center justify-between px-4 py-2.5 rounded-2xl bg-[#F3F0C8] border border-amber-200/80 text-[#1E1E1E] font-bold text-xs shadow-2xs">
+            <span>Repeat Order</span>
+            <span class="flex items-center gap-1.5">
+              <span id="count-Repeat Order" class="text-[11px] font-extrabold text-amber-800">0</span>
+              <span class="w-6 h-6 rounded-full bg-amber-400 text-white flex items-center justify-center text-[10px]"><i class="fa-solid fa-repeat"></i></span>
+            </span>
+          </button>
+
+          <button data-filter="Review & Feedback" class="nav-filter-btn pastel-strip flex items-center justify-between px-4 py-2.5 rounded-2xl bg-[#DCFCE7] border border-emerald-200/80 text-[#1E1E1E] font-bold text-xs shadow-2xs">
+            <span>Review Puas</span>
+            <span class="flex items-center gap-1.5">
+              <span id="count-Review & Feedback" class="text-[11px] font-extrabold text-emerald-700">0</span>
+              <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px]"><i class="fa-solid fa-comment-dots"></i></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAINER GALERI BROWSER WINDOW SCRAPBOOK -->
+    <main id="galleryContainer" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
+      <div id="loadingState" class="py-16 flex flex-col items-center justify-center text-center">
+        <div class="w-10 h-10 border-2 border-[#1E1E1E] border-t-transparent rounded-full animate-spin mb-3"></div>
+        <p class="text-sm text-stone-600 font-medium">Menyusun kartu testimoni...</p>
+      </div>
+    </main>
+
+    <!-- KARTU STATISTIK CORNER FOLD (ALA SCREENSHOT KE-2) -->
+    <section class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 mt-14 mb-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="relative bg-white rounded-3xl p-6 border border-stone-200/80 shadow-md -rotate-1 overflow-hidden">
+          <!-- Pushpin merah -->
+          <span class="absolute top-3.5 left-3.5 w-3.5 h-3.5 rounded-full bg-rose-500 shadow-xs"></span>
+          <!-- Lipatan Pojok Kertas Realistis (Balik kertas hijau lime, lipatan kertas putih) -->
+          <svg class="absolute top-0 right-0 w-12 h-12 pointer-events-none" viewBox="0 0 48 48" fill="none">
+            <path d="M0 0 H48 V48 L0 0 Z" fill="#D9F99D"/>
+            <path d="M0 0 L48 48 H10 C4.47715 48 0 43.5228 0 38 V0 Z" fill="#F4F4F0" stroke="#E5E5E0" stroke-width="1"/>
+          </svg>
+          <p id="totalPhotosLabel" class="font-display text-3xl font-extrabold text-[#1E1E1E] mt-2">0+ Testimoni</p>
+          <p class="text-sm font-bold text-[#1E1E1E] mt-1">Bukti Transaksi Asli</p>
+          <p class="text-xs text-stone-500 mt-1 leading-relaxed">Setiap tangkapan layar diverifikasi dan diberi watermark dinamis otomatis.</p>
+        </div>
+
+        <div class="relative bg-white rounded-3xl p-6 border border-stone-200/80 shadow-md rotate-1 overflow-hidden">
+          <span class="absolute top-3.5 left-3.5 w-3.5 h-3.5 rounded-full bg-rose-500 shadow-xs"></span>
+          <!-- Lipatan Pojok Kertas Realistis (Balik kertas biru langit, lipatan kertas putih) -->
+          <svg class="absolute top-0 right-0 w-12 h-12 pointer-events-none" viewBox="0 0 48 48" fill="none">
+            <path d="M0 0 H48 V48 L0 0 Z" fill="#BAE6FD"/>
+            <path d="M0 0 L48 48 H10 C4.47715 48 0 43.5228 0 38 V0 Z" fill="#F4F4F0" stroke="#E5E5E0" stroke-width="1"/>
+          </svg>
+          <p class="font-display text-3xl font-extrabold text-[#1E1E1E] mt-2">100% Aman</p>
+          <p class="text-sm font-bold text-[#1E1E1E] mt-1">Anti-Save & Anti-Inspect</p>
+          <p class="text-xs text-stone-500 mt-1 leading-relaxed">Melindungi privasi pembeli dari penyalahgunaan foto oleh pihak tidak bertanggung jawab.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLOATING MACOS GLASS DOCK DI BAGIAN BAWAH LAYAR (PERSIS SCREENSHOT!) -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30">
+      <div class="glass-dock px-3.5 py-2.5 rounded-[26px] flex items-center gap-3 sm:gap-4">
+        <!-- Ikon 1: Semua Testimoni (Biru Ungu) -->
+        <button data-filter="ALL" class="nav-filter-btn dock-item relative w-12 h-12 rounded-2xl bg-gradient-to-b from-indigo-400 to-indigo-600 text-white shadow-md flex items-center justify-center text-lg" title="Semua Testimoni">
+          <i class="fa-solid fa-layer-group"></i>
+        </button>
+
+        <!-- Ikon 2: Order Sukses (Kamera / Bukti Biru Muda) -->
+        <button data-filter="Order Sukses" class="nav-filter-btn dock-item relative w-12 h-12 rounded-2xl bg-gradient-to-b from-sky-300 to-blue-500 text-white shadow-md flex items-center justify-center text-lg" title="Order Sukses">
+          <i class="fa-solid fa-camera"></i>
+        </button>
+
+        <!-- Ikon 3: Favorit Pembeli (Bintang Oranye) -->
+        <button data-filter="FAVORITE" class="nav-filter-btn dock-item relative w-12 h-12 rounded-2xl bg-gradient-to-b from-amber-300 to-orange-500 text-white shadow-md flex items-center justify-center text-lg" title="Favorit Pembeli">
+          <i class="fa-solid fa-star"></i>
+          <span id="count-FAVORITE" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-rose-500 text-white text-[10px] font-extrabold flex items-center justify-center border-2 border-white shadow-xs">0</span>
+        </button>
+
+        <!-- Ikon 4: Review & Feedback (Chat Bubble Biru) -->
+        <button data-filter="Review & Feedback" class="nav-filter-btn dock-item relative w-12 h-12 rounded-2xl bg-gradient-to-b from-cyan-400 to-sky-600 text-white shadow-md flex items-center justify-center text-lg" title="Review & Feedback">
+          <i class="fa-solid fa-comment-dots"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: LIGHTBOX PRATINJAU TESTIMONI -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-[#1E1E1E]/80 backdrop-blur-xl flex-col md:flex-row">
+    <div class="flex-1 relative flex items-center justify-center p-4 sm:p-8 overflow-hidden" onclick="if(event.target === this) closeLightbox()">
+      <button onclick="closeLightbox()" class="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-white hover:bg-stone-100 text-[#1E1E1E] shadow-md flex items-center justify-center transition">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+
+      <button id="prevSlideBtn" onclick="navigateLightbox(-1)" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white hover:bg-stone-100 text-[#1E1E1E] shadow-md flex items-center justify-center transition">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button id="nextSlideBtn" onclick="navigateLightbox(1)" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white hover:bg-stone-100 text-[#1E1E1E] shadow-md flex items-center justify-center transition">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <div class="relative max-h-[75vh] md:max-h-[88vh] max-w-full flex flex-col rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white">
+        <!-- Header Browser Mini di Lightbox -->
+        <div class="px-3.5 py-2 bg-white border-b border-stone-100 flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-300"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-300"></span>
+          <span class="w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-b-[9px] border-b-lime-400"></span>
+        </div>
+        <canvas id="lightboxCanvas" class="max-h-[70vh] md:max-h-[82vh] w-auto h-auto object-contain block bg-[#121318]"></canvas>
+      </div>
+    </div>
+
+    <!-- Panel Detail Kanan -->
+    <div class="w-full md:w-80 lg:w-96 bg-[#FBF9F4] border-t md:border-t-0 md:border-l border-stone-200 p-5 flex flex-col justify-between max-h-[36vh] md:max-h-screen overflow-y-auto">
+      <div class="space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span id="lbCategory" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#D9F99D] text-[#1E1E1E] mb-1.5">
+              Kategori
+            </span>
+            <h3 id="lbTitle" class="font-display text-base font-extrabold text-[#1E1E1E] leading-snug">Judul Testimoni</h3>
+          </div>
+          <span id="lbFavoriteBadge" class="hidden text-amber-400 text-sm" title="Favorit Pembeli">
+            <i class="fa-solid fa-star"></i>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs text-stone-600">
+          <i class="fa-regular fa-calendar text-sky-600"></i>
+          <span id="lbDate">Tanggal</span>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-white border border-stone-200/80 shadow-2xs">
+          <p class="text-[11px] uppercase tracking-wider text-stone-400 font-bold mb-1">Catatan Transaksi</p>
+          <p id="lbNote" class="text-sm text-stone-700 leading-relaxed whitespace-pre-line">Catatan testimoni...</p>
+        </div>
+
+        <!-- Bar Reaksi Interaktif -->
+        <div class="p-3.5 rounded-2xl bg-white border border-stone-200/80 shadow-2xs space-y-2">
+          <p class="text-[11px] uppercase tracking-wider text-stone-400 font-bold">Kirim Apresiasi</p>
+          <div class="flex items-center gap-2">
+            <button onclick="triggerSparkReaction('🔥', event)" class="flex-1 py-2 rounded-xl bg-[#FCE7EA] hover:bg-rose-200/70 text-[#1E1E1E] text-xs font-bold transition active:scale-90">
+              🔥 Mantap
+            </button>
+            <button onclick="triggerSparkReaction('✨', event)" class="flex-1 py-2 rounded-xl bg-[#E0EEFC] hover:bg-sky-200/70 text-[#1E1E1E] text-xs font-bold transition active:scale-90">
+              ✨ Keren
+            </button>
+            <button onclick="triggerSparkReaction('❤️', event)" class="flex-1 py-2 rounded-xl bg-[#DCFCE7] hover:bg-emerald-200/70 text-[#1E1E1E] text-xs font-bold transition active:scale-90">
+              ❤️ Puas
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 mt-4 border-t border-stone-200 flex items-center justify-between text-[11px] text-stone-500">
+        <span class="flex items-center gap-1.5 font-medium">
+          <i class="fa-solid fa-lock text-emerald-600"></i> Watermark Aktif
+        </span>
+        <button onclick="closeLightbox()" class="px-4 py-1.5 rounded-full bg-[#1E1E1E] hover:bg-stone-800 text-white font-semibold transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: INPUT PIN ADMIN (6 DIGIT) -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1E1E1E]/60 backdrop-blur-md p-4">
+    <div class="bg-[#FBF9F4] border border-stone-200 rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center">
+      <div class="w-12 h-12 rounded-2xl bg-[#D9F99D] border border-lime-400/60 text-[#1E1E1E] flex items-center justify-center mx-auto mb-3">
+        <i class="fa-solid fa-key text-xl"></i>
+      </div>
+      <h2 class="font-display text-lg font-extrabold text-[#1E1E1E]">Akses Admin Panel</h2>
+      <p class="text-xs text-stone-600 mt-1 mb-5">Masukkan 6 digit PIN keamanan untuk mengelola testimoni.</p>
+
+      <div id="pinDots" class="flex justify-center gap-3 mb-5">
+        <span class="w-3.5 h-3.5 rounded-full border border-stone-400 transition-all"></span>
+        <span class="w-3.5 h-3.5 rounded-full border border-stone-400 transition-all"></span>
+        <span class="w-3.5 h-3.5 rounded-full border border-stone-400 transition-all"></span>
+        <span class="w-3.5 h-3.5 rounded-full border border-stone-400 transition-all"></span>
+        <span class="w-3.5 h-3.5 rounded-full border border-stone-400 transition-all"></span>
+        <span class="w-3.5 h-3.5 rounded-full border border-stone-400 transition-all"></span>
+      </div>
+
+      <p id="pinErrorMsg" class="text-xs text-rose-500 h-4 mb-3 font-medium"></p>
+
+      <div class="grid grid-cols-3 gap-2.5 max-w-[240px] mx-auto mb-5">
+        <button onclick="pressPinDigit('1')" class="py-3 rounded-2xl bg-white hover:bg-stone-100 border border-stone-200 active:scale-95 text-[#1E1E1E] font-bold text-base transition shadow-2xs">1</button>
+        <button onclick="pressPinDigit('2')" class="py-3 rounded-2xl bg-white hover:bg-stone-100 border border-stone-200 active:scale-95 text-[#1E1E1E] font-bold text-base transition shadow-2xs">2</button>
+        <button onclick="pressPinDigit('3')" class="py-3 rounded-2xl bg-white hover:bg-stone-100 border border-stone-200 active:scale-95 text-[#1E1E1E] font-bold text-base transition shadow-2xs">3</button>
+        <button onclick="pressPinDigit('4')" class="py-3 rounded-2xl bg-white hover:bg-stone-100 border border-stone-200 active:scale-95 text-[#1E1E1E] font-bold text-base transition shadow-2xs">4</button>
+        <button onclick="pressPinDigit('5')" class="py-3 rounded-2xl bg-white hover:bg-stone-100 border border-stone-200 active:scale-95 text-[#1E1E1E] font-bold text-base transition shadow-2xs">5</button>
+        <button onclick="pressPinDigit('6')" class="py-3 rounded-2xl bg-white hover:bg-stone-100 border border-stone-200 active:scale-95 text-[#1E1E1E] font-bold text-base transition shadow-2xs">6</button>
+        <button onclick="pressPinDigit('7')" class="py-3 rounded-2xl bg-white hover:bg-stone-100 border border-stone-200 active:scale-95 text-[#1E1E1E] font-bold text-base transition shadow-2xs">7</button>
+        <button onclick="pressPinDigit('8')" class="py-3 rounded-2xl bg-white hover:bg-stone-100 border border-stone-200 active:scale-95 text-[#1E1E1E] font-bold text-base transition shadow-2xs">8</button>
+        <button onclick="pressPinDigit('9')" class="py-3 rounded-2xl bg-white hover:bg-stone-100 border border-stone-200 active:scale-95 text-[#1E1E1E] font-bold text-base transition shadow-2xs">9</button>
+        <button onclick="clearPinInput()" class="py-3 rounded-2xl bg-stone-200/70 hover:bg-stone-200 text-xs text-stone-700 font-semibold transition">Reset</button>
+        <button onclick="pressPinDigit('0')" class="py-3 rounded-2xl bg-white hover:bg-stone-100 border border-stone-200 active:scale-95 text-[#1E1E1E] font-bold text-base transition shadow-2xs">0</button>
+        <button onclick="backspacePinDigit()" class="py-3 rounded-2xl bg-stone-200/70 hover:bg-stone-200 text-stone-700 transition"><i class="fa-solid fa-delete-left"></i></button>
+      </div>
+
+      <div class="flex items-center justify-between pt-3 border-t border-stone-200 text-xs">
+        <span class="text-stone-500">PIN Default: <strong class="text-[#1E1E1E]">123456</strong></span>
+        <button onclick="closePinModal()" class="text-stone-600 hover:text-[#1E1E1E] font-semibold px-3 py-1.5 rounded-full hover:bg-stone-200/60 transition">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: DASHBOARD ADMIN PANEL -->
+  <div id="adminDashboardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1E1E1E]/65 backdrop-blur-md p-2 sm:p-5">
+    <div class="bg-[#FBF9F4] border border-stone-200 rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden text-[#1E1E1E]">
+      
+      <div class="px-5 py-4 bg-white border-b border-stone-200 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-[#D9F99D] border border-lime-400/60 text-[#1E1E1E] flex items-center justify-center">
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+          <div>
+            <h2 class="font-display text-base font-extrabold text-[#1E1E1E]">Panel Admin — REZTROID TESTI</h2>
+            <p class="text-[11px] text-stone-500">Kelola galeri testimoni, watermark dinamis, Cloudinary & keamanan PIN</p>
+          </div>
+        </div>
+        <button onclick="closeAdminDashboard()" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="px-5 pt-3 bg-white border-b border-stone-200 flex gap-2 overflow-x-auto">
+        <button onclick="switchAdminTab('add')" id="tabBtn-add" class="admin-tab-btn px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-[#1E1E1E] text-[#1E1E1E] bg-[#FBF9F4] whitespace-nowrap">
+          <i class="fa-solid fa-plus mr-1.5"></i>Tambah Testimoni
+        </button>
+        <button onclick="switchAdminTab('manage')" id="tabBtn-manage" class="admin-tab-btn px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-transparent text-stone-500 hover:text-[#1E1E1E] whitespace-nowrap">
+          <i class="fa-solid fa-layer-group mr-1.5"></i>Kelola Galeri (<span id="adminManageCount">0</span>)
+        </button>
+        <button onclick="switchAdminTab('security')" id="tabBtn-security" class="admin-tab-btn px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-transparent text-stone-500 hover:text-[#1E1E1E] whitespace-nowrap">
+          <i class="fa-solid fa-shield-halved mr-1.5"></i>Cloud, Watermark & PIN
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1">
+        
+        <!-- TAB 1: TAMBAH TESTIMONI -->
+        <form id="addTestiForm" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="space-y-3">
+              <label class="block text-xs font-bold text-[#1E1E1E]">Sumber Gambar Testimoni</label>
+              
+              <div class="border-2 border-dashed border-stone-300 hover:border-[#1E1E1E] rounded-2xl p-4 text-center bg-white transition cursor-pointer relative" onclick="document.getElementById('imageFileInput').click()">
+                <input type="file" id="imageFileInput" accept="image/*" class="hidden" onchange="handleImageFileSelect(event)" />
+                <div id="uploadPlaceholder" class="py-4">
+                  <i class="fa-solid fa-cloud-arrow-up text-2xl text-sky-500 mb-2"></i>
+                  <p class="text-xs font-bold text-[#1E1E1E]">Klik untuk pilih screenshot chat / gambar</p>
+                  <p class="text-[11px] text-stone-500 mt-1">Otomatis dikompres & diunggah ke Cloudinary jika aktif</p>
+                </div>
+                <img id="uploadPreviewImg" class="hidden max-h-48 mx-auto rounded-xl object-contain" alt="Preview" />
+              </div>
+
+              <div class="relative flex py-1 items-center">
+                <div class="flex-grow border-t border-stone-200"></div>
+                <span class="flex-shrink mx-3 text-[11px] text-stone-400 uppercase font-semibold">Atau gunakan URL gambar</span>
+                <div class="flex-grow border-t border-stone-200"></div>
+              </div>
+
+              <input type="url" id="imageUrlInput" placeholder="https://contoh.com/gambar-testimoni.jpg" class="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-2.5 text-xs text-[#1E1E1E] placeholder-stone-400 focus:border-[#1E1E1E] focus:outline-none" oninput="handleImageUrlInput(this.value)" />
+            </div>
+
+            <div class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Judul / Nama Pembeli *</label>
+                <input type="text" id="testiTitleInput" required placeholder="Contoh: Kak Rina — Order Paket Lengkap" class="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-2.5 text-xs text-[#1E1E1E] placeholder-stone-400 focus:border-[#1E1E1E] focus:outline-none" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Album / Kategori</label>
+                  <select id="testiCategoryInput" class="w-full bg-white border border-stone-200 rounded-xl px-3 py-2.5 text-xs text-[#1E1E1E] focus:border-[#1E1E1E] focus:outline-none">
+                    <option value="Order Sukses">Order Sukses</option>
+                    <option value="Repeat Order">Repeat Order</option>
+                    <option value="Review & Feedback">Review & Feedback</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Tanggal Transaksi</label>
+                  <input type="date" id="testiDateInput" required class="w-full bg-white border border-stone-200 rounded-xl px-3 py-2.5 text-xs text-[#1E1E1E] focus:border-[#1E1E1E] focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Catatan Singkat / Keterangan Produk</label>
+                <textarea id="testiNoteInput" rows="3" placeholder="Contoh: Pembeli puas dengan kecepatan pengiriman & kualitas barang..." class="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-2.5 text-xs text-[#1E1E1E] placeholder-stone-400 focus:border-[#1E1E1E] focus:outline-none"></textarea>
+              </div>
+
+              <label class="flex items-center gap-2.5 cursor-pointer pt-1">
+                <input type="checkbox" id="testiFavoriteInput" class="w-4 h-4 rounded accent-[#1E1E1E]" />
+                <span class="text-xs text-stone-700">Tandai sebagai <strong class="text-amber-600">Favorit Pembeli</strong></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-stone-200 flex justify-end gap-2.5">
+            <button type="button" onclick="resetAddForm()" class="px-4 py-2.5 rounded-full bg-white hover:bg-stone-100 border border-stone-200 text-xs font-semibold text-stone-600 transition">Reset Form</button>
+            <button type="submit" id="saveTestiBtn" class="px-5 py-2.5 rounded-full bg-[#1E1E1E] hover:bg-stone-800 text-xs font-bold text-white shadow-md transition flex items-center gap-2">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>Simpan & Sinkronkan</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- TAB 2: KELOLA GALERI -->
+        <div id="adminTab-manage" class="hidden space-y-3">
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-xs text-stone-600">Ubah kategori, tandai favorit, atau hapus testimoni secara real-time.</p>
+            <button onclick="seedSampleData(true)" class="px-3 py-1.5 rounded-full bg-white hover:bg-stone-100 text-[11px] text-[#1E1E1E] border border-stone-200 transition font-bold">
+              <i class="fa-solid fa-wand-sparkles mr-1 text-amber-500"></i>Tambah Contoh Data
+            </button>
+          </div>
+          <div id="adminTestiList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- TAB 3: KEAMANAN & WATERMARK -->
+        <form id="securitySettingsForm" class="hidden space-y-5 max-w-lg">
+          <div class="p-4 rounded-2xl bg-white border border-stone-200 space-y-3 shadow-2xs">
+            <h3 class="text-sm font-extrabold text-[#1E1E1E] flex items-center gap-2">
+              <i class="fa-solid fa-cloud-arrow-up text-sky-500"></i>
+              Integrasi Cloudinary (Anti-Limit Storage 25 GB)
+            </h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              Isi <strong>Cloud Name</strong> dan <strong>Unsigned Upload Preset</strong> dari akun Cloudinary kamu agar setiap upload foto langsung masuk ke server Cloudinary.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Cloudinary Cloud Name</label>
+                <input type="text" id="cloudinaryCloudNameInput" placeholder="contoh: dxyz123abc" class="w-full bg-[#FBF9F4] border border-stone-200 rounded-xl px-3.5 py-2.5 text-xs text-[#1E1E1E] focus:border-[#1E1E1E] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Unsigned Upload Preset</label>
+                <input type="text" id="cloudinaryPresetInput" placeholder="contoh: our_testi_unsigned" class="w-full bg-[#FBF9F4] border border-stone-200 rounded-xl px-3.5 py-2.5 text-xs text-[#1E1E1E] focus:border-[#1E1E1E] focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white border border-stone-200 space-y-3 shadow-2xs">
+            <h3 class="text-sm font-extrabold text-[#1E1E1E] flex items-center gap-2">
+              <i class="fa-solid fa-stamp text-indigo-500"></i>
+              Kustomisasi Dynamic Watermark
+            </h3>
+            <div>
+              <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Teks Watermark Utama</label>
+              <input type="text" id="watermarkTextInput" required maxlength="40" placeholder="REZTROID TESTI • VERIFIED PROOF" class="w-full bg-[#FBF9F4] border border-stone-200 rounded-xl px-3.5 py-2.5 text-xs text-[#1E1E1E] focus:border-[#1E1E1E] focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white border border-stone-200 space-y-3 shadow-2xs">
+            <h3 class="text-sm font-extrabold text-[#1E1E1E] flex items-center gap-2">
+              <i class="fa-solid fa-lock text-amber-500"></i>
+              Ubah PIN Admin (6 Digit)
+            </h3>
+            <div>
+              <label class="block text-xs font-bold text-[#1E1E1E] mb-1">PIN Baru (6 Angka)</label>
+              <input type="password" id="newPinInput" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Masukkan 6 digit angka baru" class="w-full bg-[#FBF9F4] border border-stone-200 rounded-xl px-3.5 py-2.5 text-xs text-[#1E1E1E] tracking-widest focus:border-[#1E1E1E] focus:outline-none" />
+            </div>
+          </div>
+
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-[#1E1E1E] hover:bg-stone-800 text-xs font-bold text-white shadow-md transition">
+            Simpan Pengaturan Keamanan
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK & Logika Aplikasi -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    if (typeof setLogLevel === 'function') {
+      setLogLevel('silent');
+    }
+
+    // ==========================================
+    // 1. INISIALISASI STATE & KONFIGURASI GLOBAL
+    // ==========================================
+    const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+      ? (typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config)
+      : null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'our-testi-vault';
+
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let isFirebaseReady = false;
+    let useLocalFallback = false;
+
+    let testimonials = [];
+    let filteredTestimonials = [];
+    let activeFilter = 'ALL';
+    let searchQuery = '';
+    let currentLightboxIndex = -1;
+    let pendingUploadDataUrl = '';
+    let enteredPin = '';
+    let connectionWatchdogTimer = null;
+
+    // ==========================================
+    // SPLASH SCREEN PROGRESS & GOOGLY EYES INTERAKTIF
+    // ==========================================
+    let splashProgress = 12;
+    let splashFinished = false;
+    let splashInterval = null;
+    const splashStages = [
+      { pct: 35, text: 'MEMUAT MODUL ANTI-SAVE & WATERMARK...' },
+      { pct: 68, text: 'MENYUSUN KARTU SCRAPBOOK...' },
+      { pct: 88, text: 'MENYINKRONKAN CLOUD ARCHIVE...' },
+      { pct: 100, text: 'SIAP! SELAMAT DATANG DI REZTROID TESTI' }
+    ];
+
+    function updateSplashUI(pct) {
+      const bar = document.getElementById('splashProgressBar');
+      const pctText = document.getElementById('splashPercentText');
+      const statusText = document.getElementById('splashStatusText');
+      if (bar) bar.style.width = `${pct}%`;
+      if (pctText) pctText.textContent = `${pct}%`;
+      if (statusText) {
+        const stage = splashStages.find(s => pct <= s.pct) || splashStages[splashStages.length - 1];
+        statusText.textContent = stage.text;
+      }
+    }
+
+    splashInterval = setInterval(() => {
+      if (splashProgress < 92) {
+        splashProgress += Math.floor(Math.random() * 14) + 6;
+        if (splashProgress > 92) splashProgress = 92;
+        updateSplashUI(splashProgress);
+      }
+    }, 180);
+
+    function completeSplashScreen() {
+      if (splashFinished) return;
+      splashFinished = true;
+      if (splashInterval) clearInterval(splashInterval);
+      updateSplashUI(100);
+      setTimeout(() => {
+        const splashEl = document.getElementById('sparkSplashScreen');
+        if (splashEl) {
+          splashEl.classList.add('opacity-0', 'pointer-events-none');
+          setTimeout(() => splashEl.remove(), 500);
+        }
+      }, 350);
+    }
+
+    // Bola mata kartun & kursor kucing oren putih mengikuti gerakan kursor
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+        document.body.classList.add('has-cat-cursor');
+        const catCursor = document.getElementById('catCursorFollower');
+        if (catCursor) {
+          catCursor.classList.add('cat-visible');
+          catCursor.style.left = `${e.clientX}px`;
+          catCursor.style.top = `${e.clientY}px`;
+          const interactiveTarget = e.target.closest('button, a, input, select, textarea, .scrapbook-card, [onclick]');
+          catCursor.classList.toggle('cat-hover', Boolean(interactiveTarget));
+        }
+      }
+
+      document.querySelectorAll('.googly-pupil').forEach(pupil => {
+        const rect = pupil.parentElement.getBoundingClientRect();
+        const eyeX = rect.left + rect.width / 2;
+        const eyeY = rect.top + rect.height / 2;
+        const angle = Math.atan2(e.clientY - eyeY, e.clientX - eyeX);
+        const dist = Math.min(5, Math.hypot(e.clientX - eyeX, e.clientY - eyeY) / 35);
+        pupil.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px)`;
+      });
+    });
+
+    document.addEventListener('pointerleave', () => {
+      const catCursor = document.getElementById('catCursorFollower');
+      if (catCursor) catCursor.classList.remove('cat-visible');
+    });
+
+    document.addEventListener('pointerdown', () => {
+      const catCursor = document.getElementById('catCursorFollower');
+      if (catCursor) catCursor.classList.add('cat-click');
+    });
+
+    document.addEventListener('pointerup', () => {
+      const catCursor = document.getElementById('catCursorFollower');
+      if (catCursor) catCursor.classList.remove('cat-click');
+    });
+
+    // Pengalih Warna Kertas Kotak-Kotak
+    const availableThemes = ['default', 'sky', 'blush'];
+    const themeNames = {
+      default: 'Kertas: Cream',
+      sky: 'Kertas: Sky Blue',
+      blush: 'Kertas: Soft Rose'
+    };
+    let currentThemeIndex = 0;
+
+    window.cycleVisualTheme = function() {
+      currentThemeIndex = (currentThemeIndex + 1) % availableThemes.length;
+      const nextTheme = availableThemes[currentThemeIndex];
+      document.body.classList.remove('theme-sky', 'theme-blush');
+      if (nextTheme === 'sky') document.body.classList.add('theme-sky');
+      if (nextTheme === 'blush') document.body.classList.add('theme-blush');
+      const label = document.getElementById('currentThemeLabel');
+      if (label) label.textContent = themeNames[nextTheme];
+      showToast(`Warna kertas diganti ke ${themeNames[nextTheme].replace('Kertas: ', '')}`, 'info');
+    };
+
+    // Efek Reaksi Partikel Melayang di Lightbox
+    window.triggerSparkReaction = function(emoji, evt) {
+      const x = evt && evt.clientX ? evt.clientX : window.innerWidth / 2;
+      const y = evt && evt.clientY ? evt.clientY : window.innerHeight / 2;
+      for (let i = 0; i < 4; i++) {
+        const el = document.createElement('div');
+        el.className = 'reaction-particle';
+        el.textContent = emoji;
+        el.style.left = `${x + (Math.random() * 60 - 30)}px`;
+        el.style.top = `${y - 10}px`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 950);
+      }
+      showToast(`Reaksi ${emoji} terkirim!`, 'success');
+    };
+
+    const LOCAL_STORAGE_KEY = 'our_testi_local_vault_v1';
+    const LOCAL_SETTINGS_KEY = 'our_testi_local_settings_v1';
+
+    let appSettings = {
+      adminPin: '123456',
+      watermarkText: 'REZTROID TESTI • VERIFIED PROOF',
+      cloudinaryCloudName: '',
+      cloudinaryPreset: ''
+    };
+
+    try {
+      const savedSettings = localStorage.getItem(LOCAL_SETTINGS_KEY);
+      if (savedSettings) {
+        appSettings = { ...appSettings, ...JSON.parse(savedSettings) };
+      }
+    } catch (e) {}
+
+    const sessionId = 'SID-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+    const sessionBadgeEl = document.getElementById('sessionBadge');
+    if (sessionBadgeEl) sessionBadgeEl.textContent = sessionId;
+
+    // ==========================================
+    // 2. SISTEM PROTEKSI ANTI-SAVE, ANTI-INSPECT & PINTU RAHASIA ADMIN
+    // ==========================================
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+
+    window.handleSecretBrandTap = function() {
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      secretTapTimer = setTimeout(() => {
+        secretTapCount = 0;
+      }, 1800);
+
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        window.openAdminModal();
+      }
+    };
+
+    function initSecurityGuards() {
+      document.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        showToast('Klik kanan dinonaktifkan untuk melindungi foto testimoni.', 'warning');
+      });
+
+      document.addEventListener('dragstart', (e) => {
+        e.preventDefault();
+      });
+
+      document.addEventListener('copy', (e) => {
+        if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        e.preventDefault();
+        showToast('Menyalin konten tidak diizinkan.', 'warning');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const key = e.key ? e.key.toLowerCase() : '';
+        const isCtrlOrCmd = e.ctrlKey || e.metaKey;
+
+        if (e.key === 'F12' || e.keyCode === 123) {
+          e.preventDefault();
+          activatePrivacyShield();
+          showToast('Inspect Element diblokir oleh sistem keamanan.', 'error');
+          return;
+        }
+
+        if (e.key === 'PrintScreen' || e.code === 'PrintScreen') {
+          e.preventDefault();
+          activatePrivacyShield();
+          showToast('Tangkapan layar diblokir oleh sistem keamanan.', 'error');
+          return;
+        }
+
+        if (isCtrlOrCmd && ['s', 'p', 'u', 'g'].includes(key)) {
+          e.preventDefault();
+          if (key === 'p' || key === 'u') activatePrivacyShield();
+          showToast('Akses sumber halaman & simpan dinonaktifkan.', 'warning');
+          return;
+        }
+
+        if (isCtrlOrCmd && e.shiftKey && ['s', 'i', 'j', 'c', 'k', '3', '4', '5'].includes(key)) {
+          e.preventDefault();
+          activatePrivacyShield();
+          showToast('Developer Tools dinonaktifkan.', 'error');
+          return;
+        }
+
+        if (isCtrlOrCmd && e.altKey && ['i', 'j', 'c', 'u'].includes(key)) {
+          e.preventDefault();
+          activatePrivacyShield();
+          return;
+        }
+
+        if (e.altKey && e.shiftKey && key === 'a') {
+          e.preventDefault();
+          window.openAdminModal();
+          return;
+        }
+
+        const lbModal = document.getElementById('lightboxModal');
+        if (!lbModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') window.closeLightbox();
+          if (e.key === 'ArrowLeft') window.navigateLightbox(-1);
+          if (e.key === 'ArrowRight') window.navigateLightbox(1);
+        }
+      });
+
+      let devToolsOpen = false;
+      setInterval(() => {
+        const widthThreshold = window.outerWidth - window.innerWidth > 170;
+        const heightThreshold = window.outerHeight - window.innerHeight > 170;
+        if (widthThreshold || heightThreshold) {
+          if (!devToolsOpen) {
+            devToolsOpen = true;
+            activatePrivacyShield();
+          }
+        } else {
+          devToolsOpen = false;
+        }
+      }, 800);
+
+      window.addEventListener('blur', () => {
+        if (document.activeElement && document.activeElement.type === 'file') return;
+        activatePrivacyShield();
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          activatePrivacyShield();
+        }
+      });
+    }
+
+    function activatePrivacyShield() {
+      document.getElementById('appRoot').classList.add('privacy-active');
+      const shield = document.getElementById('privacyShield');
+      shield.classList.remove('hidden');
+      shield.classList.add('flex');
+    }
+
+    window.disablePrivacyShield = function() {
+      document.getElementById('appRoot').classList.remove('privacy-active');
+      const shield = document.getElementById('privacyShield');
+      shield.classList.add('hidden');
+      shield.classList.remove('flex');
+    };
+
+    // ==========================================
+    // 3. GENERATOR GAMBAR CONTOH (PROGRAMATIK CANVAS)
+    // ==========================================
+    function generateStoreSampleImage(opts) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 540;
+      canvas.height = 760;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 540, 760);
+      grad.addColorStop(0, opts.bgTop || '#1A1B26');
+      grad.addColorStop(1, opts.bgBottom || '#11121A');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 540, 760);
+
+      ctx.strokeStyle = 'rgba(217, 249, 157, 0.35)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(24, 24, 492, 712);
+
+      ctx.fillStyle = '#D9F99D';
+      ctx.font = 'bold 20px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('THANKS FOR YOUR PURCHASE!', 270, 68);
+
+      ctx.fillStyle = '#9ca3af';
+      ctx.font = '14px Inter, sans-serif';
+      ctx.fillText(opts.subHeader || 'Verified Customer Proof', 270, 94);
+
+      ctx.fillStyle = '#111b21';
+      ctx.beginPath();
+      ctx.roundRect(48, 120, 444, 570, 24);
+      ctx.fill();
+      ctx.strokeStyle = '#2a3942';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#202c33';
+      ctx.beginPath();
+      ctx.roundRect(48, 120, 444, 62, [24, 24, 0, 0]);
+      ctx.fill();
+
+      ctx.fillStyle = opts.accent || '#7c3aed';
+      ctx.beginPath();
+      ctx.arc(88, 151, 18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(opts.initials || 'CS', 88, 156);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#e9edef';
+      ctx.font = 'bold 15px Inter, sans-serif';
+      ctx.fillText(opts.clientName || 'Pembeli Terverifikasi', 118, 148);
+      ctx.fillStyle = '#8696a0';
+      ctx.font = '12px Inter, sans-serif';
+      ctx.fillText('online • transaksi selesai', 118, 166);
+
+      function drawBubble(x, y, w, h, isSender, lines, time) {
+        ctx.fillStyle = isSender ? '#005c4b' : '#202c33';
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, 14);
+        ctx.fill();
+
+        ctx.fillStyle = '#e9edef';
+        ctx.font = '15px Inter, sans-serif';
+        lines.forEach((line, idx) => {
+          ctx.fillText(line, x + 16, y + 28 + (idx * 22));
+        });
+
+        ctx.fillStyle = 'rgba(233, 237, 239, 0.6)';
+        ctx.font = '11px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(time + (isSender ? ' ✓✓' : ''), x + w - 14, y + h - 10);
+        ctx.textAlign = 'left';
+      }
+
+      drawBubble(110, 200, 360, 84, true, opts.sellerMsg, '14:20');
+      drawBubble(70, 304, 375, 126, false, opts.clientMsg1, '14:24');
+      drawBubble(70, 450, 360, 106, false, opts.clientMsg2, '14:25');
+      drawBubble(130, 576, 340, 82, true, ['Terima kasih banyak sudah order kak!', 'Ditunggu next ordernya ya 🙏✨'], '14:27');
+
+      ctx.fillStyle = '#6b7280';
+      ctx.font = '12px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('REZTROID TESTI • Protected Archive', 270, 720);
+
+      return canvas.toDataURL('image/jpeg', 0.85);
+    }
+
+    function getDefaultSamples() {
+      return [
+        {
+          title: 'Kak N.A — Paket Bundling Express',
+          category: 'Order Sukses',
+          date: '2026-11-26',
+          favorite: true,
+          note: 'Transaksi diproses kurang dari 5 menit, pembeli langsung konfirmasi pesanan masuk dengan aman.',
+          imageData: generateStoreSampleImage({
+            initials: 'NA',
+            clientName: 'Kak N.A (Order #1042)',
+            subHeader: 'Status: Order Completed',
+            accent: '#059669',
+            sellerMsg: ['Halo kak! Pesanannya sudah berhasil', 'diproses ya, silakan dicek kembali 🙏'],
+            clientMsg1: ['MANTAP KAK CEPET BANGET!! 🔥', 'Baru aja transfer 3 menit lalu langsung', 'beres dan aman banget prosesnya!'],
+            clientMsg2: ['Ga nyesel langganan di sini, adminnya', 'fast respon dan ramah banget. Makasih', 'banyak ya kak sukses terus!! 🙌✨']
+          }),
+          createdAt: Date.now() - 100000
+        },
+        {
+          title: 'Kak R.P — Repeat Order Ke-4 Kali',
+          category: 'Repeat Order',
+          date: '2026-11-26',
+          favorite: true,
+          note: 'Pelanggan setia yang sudah melakukan repeat order ke-4 kalinya untuk kebutuhan bulanan.',
+          imageData: generateStoreSampleImage({
+            initials: 'RP',
+            clientName: 'Kak R.P (VIP Customer)',
+            subHeader: 'Status: Repeat Order #4',
+            accent: '#e11d48',
+            sellerMsg: ['Siap kak R.P! Orderan ke-4 sudah beres', 'dan bonusnya sekalian kita kirim ya.'],
+            clientMsg1: ['Alhamdulillah selalu amanah tiap kali', 'aku order di sini. Kualitasnya ga pernah', 'mengecewakan sama sekali! ❤️'],
+            clientMsg2: ['Bulan depan pasti balik order ke sini', 'lagi kak, udah paling percaya sama', 'toko kakak pokoknya!']
+          }),
+          createdAt: Date.now() - 200000
+        },
+        {
+          title: 'Kak D.M — Review Bintang 5 & Rekomendasi',
+          category: 'Review & Feedback',
+          date: '2026-11-18',
+          favorite: false,
+          note: 'Pembeli memberikan ulasan positif setelah merekomendasikan toko ke teman-temannya.',
+          imageData: generateStoreSampleImage({
+            initials: 'DM',
+            clientName: 'Kak D.M (Verified Buyer)',
+            subHeader: 'Customer Satisfaction Proof',
+            accent: '#0284c7',
+            sellerMsg: ['Terima kasih konfirmasinya kak! Semoga', 'bermanfaat dan sesuai ekspektasi ya.'],
+            clientMsg1: ['Jujur awalnya sempet ragu karena baru', 'pertama kali beli online di sini, tapi', 'ternyata pelayanannya super transparan!'],
+            clientMsg2: ['Udah aku rekomendasiin juga ke grup', 'teman-teman kantor biar ordernya lewat', 'kakak aja semua 👍✨']
+          }),
+          createdAt: Date.now() - 300000
+        },
+        {
+          title: 'Kak S.L — Transaksi Nominal Besar Aman',
+          category: 'Order Sukses',
+          date: '2026-11-18',
+          favorite: false,
+          note: 'Penyelesaian pesanan partai/borongan tepat waktu dengan garansi penuh.',
+          imageData: generateStoreSampleImage({
+            initials: 'SL',
+            clientName: 'Kak S.L (Bulk Order)',
+            subHeader: 'Status: Guaranteed Safe',
+            accent: '#d97706',
+            sellerMsg: ['Semua item pesanan borongan sudah', 'selesai dicek dan aktif semuanya ya kak.'],
+            clientMsg1: ['Beresss kak! Semua udah dicek satu-satu', 'dan berfungsi normal tanpa kendala.'],
+            clientMsg2: ['Trusted 100%! Besok kalau butuh stok', 'tambahan lagi aku kabarin ya kak 🙏']
+          }),
+          createdAt: Date.now() - 400000
+        }
+      ];
+    }
+
+    // ==========================================
+    // 4. SINKRONISASI FIREBASE FIRESTORE
+    // ==========================================
+    function getPublicCollectionRef(colName) {
+      return collection(db, 'artifacts', appId, 'public', 'data', colName);
+    }
+
+    function getSettingsDocRef() {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'store_config', 'main');
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(testimonials));
+        localStorage.setItem(LOCAL_SETTINGS_KEY, JSON.stringify(appSettings));
+      } catch (e) {}
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function enableLocalFallbackMode(statusText = 'Lokal Sync') {
+      clearTimeout(connectionWatchdogTimer);
+      useLocalFallback = true;
+      updateSyncStatus(statusText, 'bg-amber-400');
+
+      if (testimonials.length === 0) {
+        const cached = loadLocalState();
+        if (cached) {
+          testimonials = cached;
+        } else {
+          testimonials = getDefaultSamples().map((item, idx) => ({ id: 'local-' + idx, ...item }));
+          saveLocalState();
+        }
+      }
+      refreshUI();
+    }
+
+    async function initFirebase() {
+      const cached = loadLocalState();
+      if (cached && cached.length > 0) {
+        testimonials = cached;
+        refreshUI();
+      }
+
+      if (!firebaseConfig || !navigator.onLine) {
+        enableLocalFallbackMode(!navigator.onLine ? 'Offline Mode' : 'Local Vault');
+        return;
+      }
+
+      connectionWatchdogTimer = setTimeout(() => {
+        if (useLocalFallback || testimonials.length === 0) {
+          enableLocalFallbackMode('Local Vault');
+        }
+      }, 3500);
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          if (user && !isFirebaseReady) {
+            isFirebaseReady = true;
+            subscribeToFirestoreData();
+          }
+        });
+      } catch (err) {
+        enableLocalFallbackMode('Local Vault');
+      }
+    }
+
+    function subscribeToFirestoreData() {
+      if (!currentUser || !db) return;
+
+      const testiColRef = getPublicCollectionRef('store_testimonials');
+      const settingsDocRef = getSettingsDocRef();
+
+      onSnapshot(settingsDocRef, async (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.adminPin) appSettings.adminPin = data.adminPin;
+          if (data.watermarkText) appSettings.watermarkText = data.watermarkText;
+          if (data.cloudinaryCloudName !== undefined) appSettings.cloudinaryCloudName = data.cloudinaryCloudName;
+          if (data.cloudinaryPreset !== undefined) appSettings.cloudinaryPreset = data.cloudinaryPreset;
+          saveLocalState();
+          refreshUI();
+        } else {
+          try { await setDoc(settingsDocRef, appSettings); } catch (e) {}
+        }
+      }, () => {});
+
+      let initialSeedChecked = false;
+      onSnapshot(testiColRef, async (snapshot) => {
+        clearTimeout(connectionWatchdogTimer);
+        useLocalFallback = false;
+        const list = [];
+        snapshot.forEach((docSnap) => {
+          list.push({ id: docSnap.id, ...docSnap.data() });
+        });
+
+        if (list.length === 0 && !initialSeedChecked) {
+          initialSeedChecked = true;
+          await window.seedSampleData(false);
+          return;
+        }
+        initialSeedChecked = true;
+
+        list.sort((a, b) => {
+          const dateCompare = (b.date || '').localeCompare(a.date || '');
+          if (dateCompare !== 0) return dateCompare;
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+
+        testimonials = list;
+        saveLocalState();
+        updateSyncStatus('Firebase Sync', 'bg-emerald-500');
+        refreshUI();
+      }, () => {
+        enableLocalFallbackMode('Local Vault');
+      });
+    }
+
+    function updateSyncStatus(text, dotColorClass) {
+      const textEl = document.getElementById('syncStatusText');
+      if (textEl) textEl.textContent = text;
+      const dot = document.getElementById('syncDot');
+      if (dot) dot.className = `w-2 h-2 rounded-full ${dotColorClass} animate-pulse`;
+    }
+
+    window.seedSampleData = async function(notify = true) {
+      const samples = getDefaultSamples();
+      if (db && currentUser && !useLocalFallback) {
+        try {
+          const testiColRef = getPublicCollectionRef('store_testimonials');
+          for (const item of samples) {
+            await addDoc(testiColRef, item);
+          }
+        } catch (err) {
+          enableLocalFallbackMode('Local Vault');
+          return;
+        }
+      } else {
+        samples.forEach((item, i) => {
+          testimonials.unshift({ id: 'sample-' + Date.now() + '-' + i, ...item });
+        });
+        saveLocalState();
+        refreshUI();
+      }
+      if (notify) showToast('Contoh testimoni berhasil ditambahkan!', 'success');
+    };
+
+    // ==========================================
+    // 5. RENDER KANVAS TERPROTEKSI + DYNAMIC WATERMARK
+    // ==========================================
+    function renderProtectedCanvas(canvas, imageSrc, isLarge = false) {
+      const ctx = canvas.getContext('2d');
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+
+      img.onload = () => {
+        const maxW = isLarge ? 1000 : 480;
+        const scale = Math.min(1, maxW / img.width);
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+
+        if (!isLarge) {
+          canvas.style.width = '100%';
+          canvas.style.height = '100%';
+        }
+
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        ctx.save();
+        const wmText = `${appSettings.watermarkText} • ${sessionId}`;
+        const fontSize = isLarge ? Math.max(15, Math.round(canvas.width * 0.024)) : Math.max(10, Math.round(canvas.width * 0.034));
+        ctx.font = `600 ${fontSize}px Inter, sans-serif`;
+        ctx.fillStyle = isLarge ? 'rgba(255, 255, 255, 0.16)' : 'rgba(255, 255, 255, 0.14)';
+        ctx.textAlign = 'center';
+
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.rotate(-28 * Math.PI / 180);
+
+        const stepY = fontSize * 4.5;
+        const stepX = fontSize * 14;
+        for (let y = -canvas.height; y < canvas.height; y += stepY) {
+          for (let x = -canvas.width; x < canvas.width; x += stepX) {
+            ctx.fillText(wmText, x, y);
+          }
+        }
+        ctx.restore();
+
+        if (isLarge) {
+          const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+          ctx.fillRect(0, canvas.height - 28, canvas.width, 28);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+          ctx.font = '11px Inter, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(`Protected View • ${sessionId} • ${nowStr}`, canvas.width - 12, canvas.height - 10);
+        }
+      };
+
+      img.onerror = () => {
+        canvas.width = 360;
+        canvas.height = 440;
+        ctx.fillStyle = '#F3F4F6';
+        ctx.fillRect(0, 0, 360, 440);
+        ctx.fillStyle = '#6B7280';
+        ctx.font = '13px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Gambar tidak dapat dimuat', 180, 220);
+      };
+
+      img.src = imageSrc;
+    }
+
+    // ==========================================
+    // 6. RENDER GALERI BROWSER WINDOW SCRAPBOOK
+    // ==========================================
+    function formatIndonesianDate(dateStr) {
+      if (!dateStr) return 'Tanpa Tanggal';
+      try {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dateObj = new Date(y, m - 1, d);
+        return dateObj.toLocaleDateString('id-ID', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        });
+      } catch {
+        return dateStr;
+      }
+    }
+
+    function refreshUI() {
+      completeSplashScreen();
+      updateCounters();
+      applyFiltersAndRenderGallery();
+      renderAdminManageList();
+    }
+
+    function updateCounters() {
+      document.getElementById('count-ALL').textContent = testimonials.length;
+      document.getElementById('count-FAVORITE').textContent = testimonials.filter(t => t.favorite).length;
+      document.getElementById('count-Order Sukses').textContent = testimonials.filter(t => t.category === 'Order Sukses').length;
+      document.getElementById('count-Repeat Order').textContent = testimonials.filter(t => t.category === 'Repeat Order').length;
+      document.getElementById('count-Review & Feedback').textContent = testimonials.filter(t => t.category === 'Review & Feedback').length;
+
+      document.getElementById('totalPhotosLabel').textContent = `${testimonials.length}+ Testimoni`;
+      document.getElementById('adminManageCount').textContent = testimonials.length;
+    }
+
+    function applyFiltersAndRenderGallery() {
+      const q = searchQuery.toLowerCase().trim();
+
+      filteredTestimonials = testimonials.filter(item => {
+        if (activeFilter === 'FAVORITE' && !item.favorite) return false;
+        if (activeFilter !== 'ALL' && activeFilter !== 'FAVORITE' && item.category !== activeFilter) return false;
+
+        if (q) {
+          const matchTitle = (item.title || '').toLowerCase().includes(q);
+          const matchNote = (item.note || '').toLowerCase().includes(q);
+          const matchCat = (item.category || '').toLowerCase().includes(q);
+          const matchDate = (item.date || '').includes(q) || formatIndonesianDate(item.date).toLowerCase().includes(q);
+          return matchTitle || matchNote || matchCat || matchDate;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('galleryContainer');
+      container.innerHTML = '';
+
+      if (filteredTestimonials.length === 0) {
+        container.innerHTML = `
+          <div class="py-16 text-center flex flex-col items-center justify-center bg-white/80 rounded-3xl border border-stone-200/80 max-w-md mx-auto p-6">
+            <div class="w-12 h-12 rounded-2xl bg-stone-100 flex items-center justify-center text-stone-400 mb-3">
+              <i class="fa-regular fa-folder-open text-xl"></i>
+            </div>
+            <h3 class="font-display text-base font-extrabold text-[#1E1E1E]">Belum ada testimoni ditemukan</h3>
+            <p class="text-xs text-stone-500 mt-1">Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Grid 2 kolom lebar ala showcase creatiie.framer.website
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8 pt-2';
+
+      filteredTestimonials.forEach((item, flatIndex) => {
+        const card = document.createElement('div');
+        card.className = 'scrapbook-card relative rounded-[26px] p-3.5 cursor-pointer flex flex-col';
+        card.onclick = () => openLightbox(flatIndex);
+
+        // Penjepit Kertas Biru di Pojok Kanan Atas (Persis Screenshot ke-1!)
+        const paperclip = document.createElement('div');
+        paperclip.className = 'absolute -top-3.5 right-6 z-20 pointer-events-none drop-shadow-xs';
+        paperclip.innerHTML = `
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <path d="M12 10 L23 21 C26 24 26 29 23 32 C20 35 15 35 12 32 L5 25 C1 21 1 14 5 10 C9 6 16 6 20 10 L28 18 C30.5 20.5 30.5 24.5 28 27 C25.5 29.5 21.5 29.5 19 27 L11 19" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `;
+        card.appendChild(paperclip);
+
+        // Header Browser Mini: Bulat Pink, Bulat Biru, Segitiga Lime
+        const winHeader = document.createElement('div');
+        winHeader.className = 'flex items-center justify-between px-1 pb-2.5';
+        winHeader.innerHTML = `
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-300"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-300"></span>
+            <span class="w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-b-[9px] border-b-lime-400"></span>
+          </div>
+          ${item.favorite ? '<span class="text-amber-400 text-xs" title="Favorit Pembeli"><i class="fa-solid fa-star"></i></span>' : ''}
+        `;
+        card.appendChild(winHeader);
+
+        // Frame Gambar Kanvas Terproteksi
+        const imgFrame = document.createElement('div');
+        imgFrame.style.aspectRatio = '4 / 5';
+        imgFrame.className = 'w-full min-h-[240px] rounded-2xl overflow-hidden bg-[#121318] relative border border-stone-200/70';
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 400;
+        canvas.height = 500;
+        canvas.className = 'w-full h-full object-cover block';
+        renderProtectedCanvas(canvas, item.imageData, false);
+        imgFrame.appendChild(canvas);
+        card.appendChild(imgFrame);
+
+        // Footer Kartu ala Creatiie: Judul Bold di Kiri, Kategori & Tanggal di Kanan
+        const footer = document.createElement('div');
+        footer.className = 'pt-3 px-1 flex items-baseline justify-between gap-2';
+        footer.innerHTML = `
+          <h3 class="font-display font-extrabold text-base text-[#1E1E1E] truncate tracking-tight">${escapeHtml(item.title)}</h3>
+          <span class="text-[11px] font-medium text-stone-500 whitespace-nowrap shrink-0">${escapeHtml(item.category)} • ${formatIndonesianDate(item.date)}</span>
+        `;
+        card.appendChild(footer);
+
+        grid.appendChild(card);
+      });
+
+      container.appendChild(grid);
+    }
+
+    // ==========================================
+    // 7. LIGHTBOX PRATINJAU BESAR
+    // ==========================================
+    window.openLightbox = function(index) {
+      if (index < 0 || index >= filteredTestimonials.length) return;
+      currentLightboxIndex = index;
+      const item = filteredTestimonials[index];
+
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      document.getElementById('lbCategory').textContent = item.category || 'Order Sukses';
+      document.getElementById('lbTitle').textContent = item.title || 'Testimoni Pembeli';
+      document.getElementById('lbDate').textContent = formatIndonesianDate(item.date);
+      document.getElementById('lbNote').textContent = item.note || 'Tidak ada catatan tambahan.';
+
+      const favBadge = document.getElementById('lbFavoriteBadge');
+      if (item.favorite) favBadge.classList.remove('hidden');
+      else favBadge.classList.add('hidden');
+
+      const lbCanvas = document.getElementById('lightboxCanvas');
+      renderProtectedCanvas(lbCanvas, item.imageData, true);
+
+      document.getElementById('prevSlideBtn').style.visibility = index > 0 ? 'visible' : 'hidden';
+      document.getElementById('nextSlideBtn').style.visibility = index < filteredTestimonials.length - 1 ? 'visible' : 'hidden';
+    };
+
+    window.navigateLightbox = function(step) {
+      const nextIdx = currentLightboxIndex + step;
+      if (nextIdx >= 0 && nextIdx < filteredTestimonials.length) {
+        openLightbox(nextIdx);
+      }
+    };
+
+    window.closeLightbox = function() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      currentLightboxIndex = -1;
+    };
+
+    // ==========================================
+    // 8. PANEL ADMIN BER-PIN (6 DIGIT)
+    // ==========================================
+    window.openAdminModal = function() {
+      enteredPin = '';
+      updatePinDots();
+      document.getElementById('pinErrorMsg').textContent = '';
+      const modal = document.getElementById('pinModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closePinModal = function() {
+      const modal = document.getElementById('pinModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.pressPinDigit = function(digit) {
+      if (enteredPin.length >= 6) return;
+      enteredPin += digit;
+      updatePinDots();
+
+      if (enteredPin.length === 6) {
+        if (enteredPin === appSettings.adminPin) {
+          closePinModal();
+          openAdminDashboard();
+          showToast('Akses Admin berhasil dibuka.', 'success');
+        } else {
+          document.getElementById('pinErrorMsg').textContent = 'PIN salah! Silakan coba lagi.';
+          setTimeout(() => {
+            enteredPin = '';
+            updatePinDots();
+          }, 450);
+        }
+      }
+    };
+
+    window.backspacePinDigit = function() {
+      enteredPin = enteredPin.slice(0, -1);
+      document.getElementById('pinErrorMsg').textContent = '';
+      updatePinDots();
+    };
+
+    window.clearPinInput = function() {
+      enteredPin = '';
+      document.getElementById('pinErrorMsg').textContent = '';
+      updatePinDots();
+    };
+
+    function updatePinDots() {
+      const dots = document.getElementById('pinDots').children;
+      for (let i = 0; i < 6; i++) {
+        if (i < enteredPin.length) {
+          dots[i].className = 'w-3.5 h-3.5 rounded-full bg-[#1E1E1E] border border-[#1E1E1E] scale-110 transition-all';
+        } else {
+          dots[i].className = 'w-3.5 h-3.5 rounded-full border border-stone-400 transition-all';
+        }
+      }
+    }
+
+    function openAdminDashboard() {
+      document.getElementById('testiDateInput').value = new Date().toISOString().split('T')[0];
+      document.getElementById('watermarkTextInput').value = appSettings.watermarkText;
+      document.getElementById('cloudinaryCloudNameInput').value = appSettings.cloudinaryCloudName || '';
+      document.getElementById('cloudinaryPresetInput').value = appSettings.cloudinaryPreset || '';
+      switchAdminTab('add');
+
+      const dash = document.getElementById('adminDashboardModal');
+      dash.classList.remove('hidden');
+      dash.classList.add('flex');
+    }
+
+    window.closeAdminDashboard = function() {
+      const dash = document.getElementById('adminDashboardModal');
+      dash.classList.add('hidden');
+      dash.classList.remove('flex');
+    };
+
+    window.switchAdminTab = function(tabName) {
+      ['add', 'manage', 'security'].forEach(t => {
+        const btn = document.getElementById(`tabBtn-${t}`);
+        if (t === tabName) {
+          btn.className = 'admin-tab-btn px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-[#1E1E1E] text-[#1E1E1E] bg-[#FBF9F4] whitespace-nowrap';
+        } else {
+          btn.className = 'admin-tab-btn px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-transparent text-stone-500 hover:text-[#1E1E1E] whitespace-nowrap';
+        }
+      });
+
+      document.getElementById('addTestiForm').classList.toggle('hidden', tabName !== 'add');
+      document.getElementById('adminTab-manage').classList.toggle('hidden', tabName !== 'manage');
+      document.getElementById('securitySettingsForm').classList.toggle('hidden', tabName !== 'security');
+    };
+
+    window.handleImageFileSelect = function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxDim = 900;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          pendingUploadDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          document.getElementById('imageUrlInput').value = '';
+          document.getElementById('uploadPlaceholder').classList.add('hidden');
+          const previewImg = document.getElementById('uploadPreviewImg');
+          previewImg.src = pendingUploadDataUrl;
+          previewImg.classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.handleImageUrlInput = function(urlVal) {
+      if (urlVal.trim()) {
+        pendingUploadDataUrl = '';
+        document.getElementById('imageFileInput').value = '';
+        document.getElementById('uploadPlaceholder').classList.add('hidden');
+        const previewImg = document.getElementById('uploadPreviewImg');
+        previewImg.src = urlVal.trim();
+        previewImg.classList.remove('hidden');
+      } else if (!pendingUploadDataUrl) {
+        document.getElementById('uploadPlaceholder').classList.remove('hidden');
+        document.getElementById('uploadPreviewImg').classList.add('hidden');
+      }
+    };
+
+    window.resetAddForm = function() {
+      document.getElementById('addTestiForm').reset();
+      document.getElementById('testiDateInput').value = new Date().toISOString().split('T')[0];
+      pendingUploadDataUrl = '';
+      document.getElementById('uploadPlaceholder').classList.remove('hidden');
+      document.getElementById('uploadPreviewImg').classList.add('hidden');
+    };
+
+    async function uploadToCloudinaryIfConfigured(dataUrl) {
+      const cloudName = (appSettings.cloudinaryCloudName || '').trim();
+      const preset = (appSettings.cloudinaryPreset || '').trim();
+      if (!cloudName || !preset || !dataUrl.startsWith('data:image')) {
+        return dataUrl;
+      }
+
+      const formData = new FormData();
+      formData.append('file', dataUrl);
+      formData.append('upload_preset', preset);
+
+      const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+        method: 'POST',
+        body: formData
+      });
+
+      if (!response.ok) {
+        throw new Error('Gagal mengunggah ke Cloudinary. Periksa Cloud Name & Upload Preset.');
+      }
+
+      const result = await response.json();
+      return result.secure_url || dataUrl;
+    }
+
+    document.getElementById('addTestiForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const imageUrl = document.getElementById('imageUrlInput').value.trim();
+      const rawImage = pendingUploadDataUrl || imageUrl;
+
+      if (!rawImage) {
+        showToast('Silakan pilih gambar dari perangkat atau masukkan URL gambar.', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('saveTestiBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i><span>Menyimpan...</span>';
+
+      let finalImage = rawImage;
+      try {
+        if (pendingUploadDataUrl && appSettings.cloudinaryCloudName && appSettings.cloudinaryPreset) {
+          finalImage = await uploadToCloudinaryIfConfigured(pendingUploadDataUrl);
+        }
+      } catch (cloudErr) {
+        showToast(cloudErr.message, 'error');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i><span>Simpan & Sinkronkan</span>';
+        return;
+      }
+
+      const newItem = {
+        title: document.getElementById('testiTitleInput').value.trim(),
+        category: document.getElementById('testiCategoryInput').value,
+        date: document.getElementById('testiDateInput').value,
+        note: document.getElementById('testiNoteInput').value.trim(),
+        favorite: document.getElementById('testiFavoriteInput').checked,
+        imageData: finalImage,
+        createdAt: Date.now()
+      };
+
+      try {
+        if (db && currentUser && !useLocalFallback) {
+          const testiColRef = getPublicCollectionRef('store_testimonials');
+          await addDoc(testiColRef, newItem);
+        } else {
+          testimonials.unshift({ id: 'local-' + Date.now(), ...newItem });
+          saveLocalState();
+          refreshUI();
+        }
+        resetAddForm();
+        showToast('Testimoni baru berhasil dipublikasikan!', 'success');
+        switchAdminTab('manage');
+      } catch (err) {
+        testimonials.unshift({ id: 'local-' + Date.now(), ...newItem });
+        saveLocalState();
+        refreshUI();
+        resetAddForm();
+        showToast('Tersimpan di penyimpanan lokal.', 'success');
+        switchAdminTab('manage');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i><span>Simpan & Sinkronkan</span>';
+      }
+    });
+
+    function renderAdminManageList() {
+      const container = document.getElementById('adminTestiList');
+      if (!container) return;
+
+      if (testimonials.length === 0) {
+        container.innerHTML = '<p class="text-xs text-stone-500 text-center py-8">Belum ada data testimoni.</p>';
+        return;
+      }
+
+      container.innerHTML = testimonials.map(item => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-2xl bg-white border border-stone-200 shadow-2xs">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${item.imageData}" alt="Thumb" class="w-12 h-14 rounded-xl object-cover bg-stone-100 shrink-0 border border-stone-200" />
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-[#1E1E1E] truncate">${escapeHtml(item.title)}</p>
+              <p class="text-[11px] text-stone-500 mt-0.5">${formatIndonesianDate(item.date)}</p>
+              <select onchange="updateTestiCategory('${item.id}', this.value)" class="mt-1.5 bg-[#FBF9F4] border border-stone-200 rounded-lg px-2 py-1 text-[11px] text-[#1E1E1E] font-semibold focus:outline-none">
+                <option value="Order Sukses" ${item.category === 'Order Sukses' ? 'selected' : ''}>Order Sukses</option>
+                <option value="Repeat Order" ${item.category === 'Repeat Order' ? 'selected' : ''}>Repeat Order</option>
+                <option value="Review & Feedback" ${item.category === 'Review & Feedback' ? 'selected' : ''}>Review & Feedback</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 self-end sm:self-center">
+            <button onclick="toggleTestiFavorite('${item.id}', ${!item.favorite})" class="px-3 py-1.5 rounded-xl text-xs font-medium border transition ${item.favorite ? 'bg-amber-50 border-amber-300 text-amber-500' : 'bg-[#FBF9F4] border-stone-200 text-stone-400 hover:text-[#1E1E1E]'}" title="Tandai Favorit">
+              <i class="fa-${item.favorite ? 'solid' : 'regular'} fa-star"></i>
+            </button>
+            <button onclick="deleteTestiItem('${item.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-500 text-xs font-medium transition" title="Hapus">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.updateTestiCategory = async function(id, newCategory) {
+      if (db && currentUser && !useLocalFallback) {
+        try {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_testimonials', id);
+          await updateDoc(docRef, { category: newCategory });
+        } catch (e) {
+          const idx = testimonials.findIndex(t => t.id === id);
+          if (idx !== -1) testimonials[idx].category = newCategory;
+          saveLocalState();
+          refreshUI();
+        }
+      } else {
+        const idx = testimonials.findIndex(t => t.id === id);
+        if (idx !== -1) testimonials[idx].category = newCategory;
+        saveLocalState();
+        refreshUI();
+      }
+      showToast('Kategori diperbarui.', 'success');
+    };
+
+    window.toggleTestiFavorite = async function(id, favState) {
+      if (db && currentUser && !useLocalFallback) {
+        try {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_testimonials', id);
+          await updateDoc(docRef, { favorite: favState });
+        } catch (e) {
+          const idx = testimonials.findIndex(t => t.id === id);
+          if (idx !== -1) testimonials[idx].favorite = favState;
+          saveLocalState();
+          refreshUI();
+        }
+      } else {
+        const idx = testimonials.findIndex(t => t.id === id);
+        if (idx !== -1) testimonials[idx].favorite = favState;
+        saveLocalState();
+        refreshUI();
+      }
+      showToast(favState ? 'Ditambahkan ke Favorit Pembeli.' : 'Dihapus dari Favorit.', 'success');
+    };
+
+    window.deleteTestiItem = async function(id) {
+      if (db && currentUser && !useLocalFallback) {
+        try {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_testimonials', id);
+          await deleteDoc(docRef);
+        } catch (e) {
+          testimonials = testimonials.filter(t => t.id !== id);
+          saveLocalState();
+          refreshUI();
+        }
+      } else {
+        testimonials = testimonials.filter(t => t.id !== id);
+        saveLocalState();
+        refreshUI();
+      }
+      showToast('Testimoni dihapus dari galeri.', 'warning');
+    };
+
+    document.getElementById('securitySettingsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const newWm = document.getElementById('watermarkTextInput').value.trim() || 'REZTROID TESTI • VERIFIED PROOF';
+      const newPin = document.getElementById('newPinInput').value.trim();
+      const newCloudName = document.getElementById('cloudinaryCloudNameInput').value.trim();
+      const newPreset = document.getElementById('cloudinaryPresetInput').value.trim();
+
+      if (newPin && !/^\d{6}$/.test(newPin)) {
+        showToast('PIN baru harus terdiri dari tepat 6 digit angka!', 'error');
+        return;
+      }
+
+      appSettings.watermarkText = newWm;
+      appSettings.cloudinaryCloudName = newCloudName;
+      appSettings.cloudinaryPreset = newPreset;
+      if (newPin) appSettings.adminPin = newPin;
+      saveLocalState();
+
+      try {
+        if (db && currentUser && !useLocalFallback) {
+          const settingsDocRef = getSettingsDocRef();
+          await setDoc(settingsDocRef, appSettings, { merge: true });
+        }
+        document.getElementById('newPinInput').value = '';
+        refreshUI();
+        showToast('Pengaturan Cloud, Watermark & PIN berhasil disimpan!', 'success');
+      } catch (err) {
+        document.getElementById('newPinInput').value = '';
+        refreshUI();
+        showToast('Pengaturan diperbarui pada penyimpanan lokal.', 'success');
+      }
+    });
+
+    // ==========================================
+    // 9. FILTER KATEGORI, PENCARIAN & TOAST
+    // ==========================================
+    document.querySelectorAll('.nav-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.getAttribute('data-filter');
+
+        // Highlight indikator aktif pada strip kategori & dock
+        document.querySelectorAll('.pastel-strip').forEach(strip => {
+          if (strip.getAttribute('data-filter') === activeFilter) {
+            strip.classList.add('ring-2', 'ring-[#1E1E1E]');
+          } else {
+            strip.classList.remove('ring-2', 'ring-[#1E1E1E]');
+          }
+        });
+        document.querySelectorAll('.dock-item').forEach(dockBtn => {
+          if (dockBtn.getAttribute('data-filter') === activeFilter) {
+            dockBtn.classList.add('ring-2', 'ring-[#1E1E1E]', 'scale-105');
+          } else {
+            dockBtn.classList.remove('ring-2', 'ring-[#1E1E1E]', 'scale-105');
+          }
+        });
+
+        applyFiltersAndRenderGallery();
+        const galleryEl = document.getElementById('galleryContainer');
+        if (galleryEl) galleryEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    searchInput.addEventListener('input', (e) => {
+      const rawVal = e.target.value;
+
+      if (rawVal.trim().toLowerCase() === '/admin') {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        applyFiltersAndRenderGallery();
+        window.openAdminModal();
+        return;
+      }
+
+      searchQuery = rawVal;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      applyFiltersAndRenderGallery();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      applyFiltersAndRenderGallery();
+    });
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-50/95 border-emerald-200 text-emerald-900',
+        warning: 'bg-amber-50/95 border-amber-200 text-amber-900',
+        error: 'bg-rose-50/95 border-rose-200 text-rose-900',
+        info: 'bg-white/95 border-stone-200 text-[#1E1E1E]'
+      };
+      const icons = {
+        success: 'fa-circle-check text-emerald-500',
+        warning: 'fa-triangle-exclamation text-amber-500',
+        error: 'fa-shield-exclamation text-rose-500',
+        info: 'fa-circle-info text-sky-500'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border backdrop-blur-md shadow-lg text-xs font-bold transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==========================================
+    // 10. BOOTSTRAP APLIKASI
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initSecurityGuards();
+      initFirebase();
+    });
+  </script>
+</body>
+</html>

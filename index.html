@@ -378,10 +378,9 @@
           <span id="currentThemeLabel" class="hidden sm:inline">Kertas: Cream</span>
         </button>
 
-        <div class="h-8 px-2.5 sm:px-3 rounded-full bg-white/95 border border-stone-200/90 shadow-2xs text-[10px] sm:text-[11px] font-semibold text-stone-700 flex items-center gap-1.5 whitespace-nowrap" title="Kontak Resmi & Proteksi Aktif">
+        <div class="h-8 px-3 rounded-full bg-white/95 border border-stone-200/90 shadow-2xs text-[11px] font-semibold text-stone-700 flex items-center gap-1.5 whitespace-nowrap" title="Galeri Tersinkronisasi Real-Time">
           <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-          <span id="syncStatusText" class="hidden sm:inline">Cloud Sync</span>
-          <span id="sessionBadge" class="font-mono text-[10px] font-bold text-stone-600">081299961001</span>
+          <span id="syncStatusText">Live Sync</span>
         </div>
       </div>
     </header>
@@ -1013,8 +1012,6 @@
     } catch (e) {}
 
     const officialWaNumber = 'WA: 081299961001';
-    const sessionBadgeEl = document.getElementById('sessionBadge');
-    if (sessionBadgeEl) sessionBadgeEl.textContent = officialWaNumber;
 
     // ==========================================
     // 2. SISTEM PROTEKSI ANTI-SAVE, ANTI-INSPECT & PINTU RAHASIA ADMIN
@@ -1434,7 +1431,7 @@
 
         testimonials = list;
         saveLocalState();
-        updateSyncStatus('Firebase Sync', 'bg-emerald-500');
+        updateSyncStatus('Live Sync', 'bg-emerald-500');
         refreshUI();
       }, () => {
         enableLocalFallbackMode('Local Vault');

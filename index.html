@@ -361,63 +361,61 @@
     </div>
 
     <!-- TOP BAR MINIMALIS ALA STUDIO CREATIVE -->
-    <header class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-2 flex items-center justify-between gap-3">
+    <header class="relative z-20 max-w-6xl mx-auto px-3.5 sm:px-6 pt-3.5 sm:pt-5 pb-1 flex items-center justify-between gap-2">
       <!-- Brand Logo (Ketuk 5x untuk buka Admin PIN) -->
-      <div onclick="handleSecretBrandTap()" class="inline-flex items-center gap-2.5 bg-white/90 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-stone-200/80 shadow-xs cursor-default" title="Reztroid Verified Proof">
-        <span class="w-7 h-7 rounded-xl bg-[#D9F99D] border border-lime-400/60 flex items-center justify-center text-[#1E1E1E] text-xs font-bold">
+      <div onclick="handleSecretBrandTap()" class="inline-flex items-center gap-2 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full border border-stone-200/90 shadow-2xs cursor-default shrink-0" title="Reztroid Verified Proof">
+        <span class="w-6 h-6 rounded-full bg-[#D9F99D] border border-lime-400/60 flex items-center justify-center text-[#1E1E1E] text-[11px] font-bold shrink-0">
           <i class="fa-solid fa-paperclip"></i>
         </span>
-        <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-[#1E1E1E]">Reztroid</span>
-        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">PROOF VAULT</span>
+        <span class="font-display font-extrabold text-xs sm:text-sm tracking-tight text-[#1E1E1E] whitespace-nowrap">Reztroid</span>
+        <span class="text-[9px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 whitespace-nowrap tracking-wide">PROOF VAULT</span>
       </div>
 
       <!-- Status & Pengalih Warna Kertas -->
-      <div class="flex items-center gap-2">
-        <button onclick="cycleVisualTheme()" class="px-3.5 py-2 rounded-full bg-white/90 hover:bg-white border border-stone-200/80 shadow-xs text-xs font-semibold text-[#1E1E1E] flex items-center gap-1.5 transition">
-          <i class="fa-solid fa-palette text-pink-500"></i>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="cycleVisualTheme()" class="h-8 px-2.5 sm:px-3.5 rounded-full bg-white/95 hover:bg-white border border-stone-200/90 shadow-2xs text-[11px] font-semibold text-[#1E1E1E] flex items-center gap-1.5 transition whitespace-nowrap">
+          <i class="fa-solid fa-palette text-pink-500 text-xs"></i>
           <span id="currentThemeLabel" class="hidden sm:inline">Kertas: Cream</span>
         </button>
 
-        <div class="px-3 py-2 rounded-full bg-white/90 border border-stone-200/80 shadow-xs text-[11px] font-semibold text-stone-700 flex items-center gap-1.5" title="Proteksi Anti-Save & Anti-Inspect Aktif">
-          <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <div class="h-8 px-2.5 sm:px-3 rounded-full bg-white/95 border border-stone-200/90 shadow-2xs text-[10px] sm:text-[11px] font-semibold text-stone-700 flex items-center gap-1.5 whitespace-nowrap" title="Proteksi Anti-Save & Anti-Inspect Aktif">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
           <span id="syncStatusText" class="hidden sm:inline">Cloud Sync</span>
-          <span id="sessionBadge" class="font-mono text-[10px] text-stone-500">SID</span>
+          <span id="sessionBadge" class="font-mono text-[10px] font-bold text-stone-600">SID</span>
         </div>
       </div>
     </header>
 
     <!-- HERO SECTION ALA CREATIIE -->
-    <section class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-8 text-center">
+    <section class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-3 sm:pt-6 pb-5 sm:pb-8 text-center">
       <!-- Tag Miring dengan Penjepit Kertas Biru -->
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl bg-[#E0F2FE] border border-sky-200 shadow-xs -rotate-3 mb-4 relative">
-        <span class="w-6 h-6 rounded-full bg-sky-500 text-white flex items-center justify-center text-[11px]">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] border border-sky-200 shadow-2xs -rotate-2 mb-2.5 sm:mb-4">
+        <span class="w-5 h-5 rounded-full bg-sky-500 text-white flex items-center justify-center text-[10px]">
           <i class="fa-solid fa-shield-halved"></i>
         </span>
-        <span class="text-xs font-bold text-sky-950 tracking-wide">Verified Proof</span>
-        <!-- Penjepit Kertas Biru -->
-        <i class="fa-solid fa-paperclip text-blue-600 text-sm -rotate-45 ml-0.5"></i>
+        <span class="text-[11px] font-bold text-sky-950 tracking-wide">Verified Proof</span>
+        <i class="fa-solid fa-paperclip text-blue-600 text-xs -rotate-45"></i>
       </div>
 
       <!-- Judul Besar Bold -->
-      <h1 class="font-display font-extrabold text-3xl sm:text-5xl md:text-[54px] text-[#1E1E1E] tracking-tight leading-[1.06] uppercase mb-3">
-        PROOF THAT SPEAKS<br class="hidden sm:inline" /> FOR ITSELF
+      <h1 class="font-display font-extrabold text-[26px] sm:text-5xl md:text-[52px] text-[#1E1E1E] tracking-[-0.03em] leading-[1.08] uppercase mb-2">
+        PROOF THAT SPEAKS<br />FOR ITSELF
       </h1>
 
-      <p class="text-sm sm:text-base text-stone-600 max-w-xl mx-auto leading-relaxed mb-6">
-        Arsip bukti transaksi & kepuasan pelanggan asli — tersimpan rapi, dilindungi watermark sesi unik & anti-save.
+      <p class="text-xs sm:text-sm text-stone-600 max-w-md mx-auto leading-relaxed mb-4 sm:mb-6 px-2">
+        Arsip bukti transaksi & kepuasan pelanggan asli — dilindungi watermark sesi unik & anti-save.
       </p>
 
       <!-- Search Bar Kapsul Putih dengan Pushpin Merah -->
       <div class="relative max-w-md mx-auto">
-        <!-- Pushpin Merah di Pojok Kanan Atas -->
-        <span class="absolute -top-2.5 right-4 z-20 w-5 h-5 rounded-full bg-rose-500 border-2 border-white shadow-md pointer-events-none"></span>
-        <div class="relative flex items-center bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_25px_-6px_rgba(30,30,30,0.1)] px-4 py-3">
-          <i class="fa-solid fa-magnifying-glass text-stone-400 text-sm mr-3"></i>
+        <span class="absolute -top-2 right-3.5 z-20 w-4 h-4 rounded-full bg-rose-500 border-2 border-white shadow-sm pointer-events-none"></span>
+        <div class="relative flex items-center bg-white rounded-2xl border border-stone-200/90 shadow-[0_8px_20px_-6px_rgba(30,30,30,0.08)] px-3.5 py-2.5">
+          <i class="fa-solid fa-magnifying-glass text-stone-400 text-xs mr-2.5"></i>
           <input
             type="text"
             id="searchInput"
             placeholder="Cari nama pembeli, produk, atau tanggal..."
-            class="w-full bg-transparent text-sm text-[#1E1E1E] placeholder-stone-400 focus:outline-none"
+            class="w-full bg-transparent text-xs sm:text-sm text-[#1E1E1E] placeholder-stone-400 focus:outline-none"
           />
           <button id="clearSearchBtn" class="hidden text-stone-400 hover:text-stone-700 text-xs ml-2">
             <i class="fa-solid fa-circle-xmark"></i>
@@ -425,41 +423,39 @@
         </div>
       </div>
 
-      <!-- Strip Kategori Pastel Bertumpuk (Persis Gaya Screenshot ke-3) -->
-      <div class="max-w-2xl mx-auto mt-7 space-y-2 text-left">
-        <button data-filter="ALL" class="nav-filter-btn pastel-strip w-full flex items-center justify-between px-5 py-3 rounded-2xl bg-[#FCE7EA] border border-rose-200/70 text-[#1E1E1E] font-bold text-sm shadow-2xs">
-          <span>Semua Testimoni Terverifikasi</span>
-          <span class="flex items-center gap-2">
-            <span id="count-ALL" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/80 text-rose-600">0</span>
-            <span class="w-7 h-7 rounded-full bg-rose-400 text-white flex items-center justify-center text-xs"><i class="fa-regular fa-images"></i></span>
+      <!-- Strip Kategori Pastel Ringkas (2 Kolom di Mobile agar Kartu Testimoni Langsung Terlihat) -->
+      <div class="max-w-2xl mx-auto mt-4 sm:mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2 text-left">
+        <button data-filter="ALL" class="nav-filter-btn pastel-strip flex items-center justify-between px-3.5 py-2 rounded-xl sm:rounded-2xl bg-[#FCE7EA] border border-rose-200/80 text-[#1E1E1E] font-bold text-xs shadow-2xs">
+          <span class="truncate">Semua Testi</span>
+          <span class="flex items-center gap-1.5 shrink-0 ml-1">
+            <span id="count-ALL" class="text-[11px] font-extrabold text-rose-600">0</span>
+            <span class="w-5 h-5 rounded-full bg-rose-400 text-white flex items-center justify-center text-[9px]"><i class="fa-regular fa-images"></i></span>
           </span>
         </button>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <button data-filter="Order Sukses" class="nav-filter-btn pastel-strip flex items-center justify-between px-4 py-2.5 rounded-2xl bg-[#E0EEFC] border border-sky-200/70 text-[#1E1E1E] font-bold text-xs shadow-2xs">
-            <span>Order Sukses</span>
-            <span class="flex items-center gap-1.5">
-              <span id="count-Order Sukses" class="text-[11px] font-extrabold text-sky-700">0</span>
-              <span class="w-6 h-6 rounded-full bg-sky-500 text-white flex items-center justify-center text-[10px]"><i class="fa-solid fa-bag-shopping"></i></span>
-            </span>
-          </button>
+        <button data-filter="Order Sukses" class="nav-filter-btn pastel-strip flex items-center justify-between px-3.5 py-2 rounded-xl sm:rounded-2xl bg-[#E0EEFC] border border-sky-200/80 text-[#1E1E1E] font-bold text-xs shadow-2xs">
+          <span class="truncate">Order Sukses</span>
+          <span class="flex items-center gap-1.5 shrink-0 ml-1">
+            <span id="count-Order Sukses" class="text-[11px] font-extrabold text-sky-700">0</span>
+            <span class="w-5 h-5 rounded-full bg-sky-500 text-white flex items-center justify-center text-[9px]"><i class="fa-solid fa-bag-shopping"></i></span>
+          </span>
+        </button>
 
-          <button data-filter="Repeat Order" class="nav-filter-btn pastel-strip flex items-center justify-between px-4 py-2.5 rounded-2xl bg-[#F3F0C8] border border-amber-200/80 text-[#1E1E1E] font-bold text-xs shadow-2xs">
-            <span>Repeat Order</span>
-            <span class="flex items-center gap-1.5">
-              <span id="count-Repeat Order" class="text-[11px] font-extrabold text-amber-800">0</span>
-              <span class="w-6 h-6 rounded-full bg-amber-400 text-white flex items-center justify-center text-[10px]"><i class="fa-solid fa-repeat"></i></span>
-            </span>
-          </button>
+        <button data-filter="Repeat Order" class="nav-filter-btn pastel-strip flex items-center justify-between px-3.5 py-2 rounded-xl sm:rounded-2xl bg-[#F3F0C8] border border-amber-200/80 text-[#1E1E1E] font-bold text-xs shadow-2xs">
+          <span class="truncate">Repeat Order</span>
+          <span class="flex items-center gap-1.5 shrink-0 ml-1">
+            <span id="count-Repeat Order" class="text-[11px] font-extrabold text-amber-800">0</span>
+            <span class="w-5 h-5 rounded-full bg-amber-400 text-white flex items-center justify-center text-[9px]"><i class="fa-solid fa-repeat"></i></span>
+          </span>
+        </button>
 
-          <button data-filter="Review & Feedback" class="nav-filter-btn pastel-strip flex items-center justify-between px-4 py-2.5 rounded-2xl bg-[#DCFCE7] border border-emerald-200/80 text-[#1E1E1E] font-bold text-xs shadow-2xs">
-            <span>Review Puas</span>
-            <span class="flex items-center gap-1.5">
-              <span id="count-Review & Feedback" class="text-[11px] font-extrabold text-emerald-700">0</span>
-              <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px]"><i class="fa-solid fa-comment-dots"></i></span>
-            </span>
-          </button>
-        </div>
+        <button data-filter="Review & Feedback" class="nav-filter-btn pastel-strip flex items-center justify-between px-3.5 py-2 rounded-xl sm:rounded-2xl bg-[#DCFCE7] border border-emerald-200/80 text-[#1E1E1E] font-bold text-xs shadow-2xs">
+          <span class="truncate">Review Puas</span>
+          <span class="flex items-center gap-1.5 shrink-0 ml-1">
+            <span id="count-Review & Feedback" class="text-[11px] font-extrabold text-emerald-700">0</span>
+            <span class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[9px]"><i class="fa-solid fa-comment-dots"></i></span>
+          </span>
+        </button>
       </div>
     </section>
 
@@ -1595,18 +1591,18 @@
         return;
       }
 
-      // Grid 2 kolom lebar ala showcase creatiie.framer.website
+      // Grid 2 kolom di mobile & tablet, 3 kolom di desktop agar rapi dan muat banyak
       const grid = document.createElement('div');
-      grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8 pt-2';
+      grid.className = 'grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-7 pt-1';
 
       filteredTestimonials.forEach((item, flatIndex) => {
         const card = document.createElement('div');
-        card.className = 'scrapbook-card relative rounded-[26px] p-3.5 cursor-pointer flex flex-col';
+        card.className = 'scrapbook-card relative rounded-2xl sm:rounded-[26px] p-2.5 sm:p-3.5 cursor-pointer flex flex-col';
         card.onclick = () => openLightbox(flatIndex);
 
-        // Penjepit Kertas Biru di Pojok Kanan Atas (Persis Screenshot ke-1!)
+        // Penjepit Kertas Biru di Pojok Kanan Atas
         const paperclip = document.createElement('div');
-        paperclip.className = 'absolute -top-3.5 right-6 z-20 pointer-events-none drop-shadow-xs';
+        paperclip.className = 'absolute -top-2.5 sm:-top-3.5 right-3 sm:right-6 z-20 pointer-events-none drop-shadow-xs scale-75 sm:scale-100';
         paperclip.innerHTML = `
           <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
             <path d="M12 10 L23 21 C26 24 26 29 23 32 C20 35 15 35 12 32 L5 25 C1 21 1 14 5 10 C9 6 16 6 20 10 L28 18 C30.5 20.5 30.5 24.5 28 27 C25.5 29.5 21.5 29.5 19 27 L11 19" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1616,21 +1612,21 @@
 
         // Header Browser Mini: Bulat Pink, Bulat Biru, Segitiga Lime
         const winHeader = document.createElement('div');
-        winHeader.className = 'flex items-center justify-between px-1 pb-2.5';
+        winHeader.className = 'flex items-center justify-between px-0.5 pb-1.5 sm:pb-2.5';
         winHeader.innerHTML = `
-          <div class="flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-rose-300"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-sky-300"></span>
-            <span class="w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-b-[9px] border-b-lime-400"></span>
+          <div class="flex items-center gap-1 sm:gap-1.5">
+            <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-rose-300"></span>
+            <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-sky-300"></span>
+            <span class="w-0 h-0 border-l-[4px] sm:border-l-[5px] border-l-transparent border-r-[4px] sm:border-r-[5px] border-r-transparent border-b-[7px] sm:border-b-[9px] border-b-lime-400"></span>
           </div>
-          ${item.favorite ? '<span class="text-amber-400 text-xs" title="Favorit Pembeli"><i class="fa-solid fa-star"></i></span>' : ''}
+          ${item.favorite ? '<span class="text-amber-400 text-[10px] sm:text-xs" title="Favorit Pembeli"><i class="fa-solid fa-star"></i></span>' : ''}
         `;
         card.appendChild(winHeader);
 
         // Frame Gambar Kanvas Terproteksi
         const imgFrame = document.createElement('div');
         imgFrame.style.aspectRatio = '4 / 5';
-        imgFrame.className = 'w-full min-h-[240px] rounded-2xl overflow-hidden bg-[#121318] relative border border-stone-200/70';
+        imgFrame.className = 'w-full min-h-[160px] sm:min-h-[240px] rounded-xl sm:rounded-2xl overflow-hidden bg-[#121318] relative border border-stone-200/70';
 
         const canvas = document.createElement('canvas');
         canvas.width = 400;
@@ -1640,12 +1636,12 @@
         imgFrame.appendChild(canvas);
         card.appendChild(imgFrame);
 
-        // Footer Kartu ala Creatiie: Judul Bold di Kiri, Kategori & Tanggal di Kanan
+        // Footer Kartu: Judul rapi di atas, kategori & tanggal di bawah pada layar kecil
         const footer = document.createElement('div');
-        footer.className = 'pt-3 px-1 flex items-baseline justify-between gap-2';
+        footer.className = 'pt-2 sm:pt-3 px-0.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 sm:gap-2';
         footer.innerHTML = `
-          <h3 class="font-display font-extrabold text-base text-[#1E1E1E] truncate tracking-tight">${escapeHtml(item.title)}</h3>
-          <span class="text-[11px] font-medium text-stone-500 whitespace-nowrap shrink-0">${escapeHtml(item.category)} • ${formatIndonesianDate(item.date)}</span>
+          <h3 class="font-display font-extrabold text-xs sm:text-sm text-[#1E1E1E] truncate tracking-tight">${escapeHtml(item.title)}</h3>
+          <span class="text-[10px] sm:text-[11px] font-medium text-stone-500 truncate shrink-0">${escapeHtml(item.category)} • ${formatIndonesianDate(item.date)}</span>
         `;
         card.appendChild(footer);
 
